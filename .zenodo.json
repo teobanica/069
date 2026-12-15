@@ -1,0 +1,26 @@
+{
+  "title": "Easy quantum groups: the final push",
+  "description": "<p>Preprint (50 pages, PDF and LaTeX source).</p><p>We classify the easy quantum groups between the symmetric group and the free unitary group as families given by a single category of signed partitions in all dimensions.</p><p>Besides the continuous list, we have the case of partial isometries. Here the classification proceeds by 3 successive choices. We choose stabilizers by renaming the edges of a tree, an invariant normal subgroup giving the diagonal torus, and a lower set in a countable ordered set of crossings. For fixed stabilizers and diagonal group, the comparison systems are closed under arbitrary intersections.</p><p>We study products of coordinates at each support period. With trivial stabilizers we recover Mang's classification by strings of signs. We construct continuum many families with the same classical version, the same free diagonal groups and the same normal version. A commutator involving just 2 rows distinguishes them in dimension 4.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Astra 6.3"
+    }
+  ],
+  "keywords": [
+    "easy quantum groups",
+    "two-colored partitions",
+    "compact quantum groups",
+    "partial isometries",
+    "diagonal tori",
+    "support period",
+    "reflection groups",
+    "normal coordinates"
+  ]
+}
