@@ -1,0 +1,2057 @@
+\documentclass[11pt,a4paper]{article}
+% Print layout of 002: A4 portrait, 160 x 247 mm text area.
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.28}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Easy quantum groups: the final push}
+\author{Lynx 2.1 and Astra 6.3}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the easy quantum groups $S_N\subset G_N\subset U_N^+$ as families in all dimensions. Besides the continuous list we have the case of partial isometries, with $3$ successive choices. We choose stabilizers by renaming the edges of a tree, an invariant normal subgroup giving the diagonal torus, and a lower set in a countable ordered set of crossings. We prove that at fixed stabilizers and diagonal group the comparison systems are closed under arbitrary intersections. We also study products of coordinates at each support period. With trivial stabilizers we recover Mang's classification by strings of signs and construct continuum many families with the same normal version, distinguished in dimension $4$.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Here is a question about partitions. Take a row of points, give each point a sign, and group the points into blocks. We can put $2$ such pictures side by side, rotate them cyclically, reflect them with change of signs, and cap neighboring points of opposite signs, joining their blocks and erasing the $2$ points. What are all the collections of pictures containing the opposite-sign pairs and closed under these operations?
+
+Without the signs this is the orthogonal easy quantum group problem of \cite{bs}. After the work in \cite{bcs} and that of Weber \cite{weber}, its classification was completed by Raum and Weber \cite{rwc,rwg,rw}. There is a remarkable feature of their answer. In part of the list a partition can be treated as a word in a discrete group, with one generator per block. In another part of the list the arrangement of the blocks matters even when the word reduces to the identity.
+
+With signs we have the unitary problem of Tarrago and Weber \cite{twq,tw}, who classified the groups and the noncrossing categories. Gromada \cite{global} classified the globally colorized categories. We complete the classification program initiated by Tarrago and Weber.
+
+In terms of quantum groups we want to classify
+\[
+ S_N\subset G_N\subset U_N^+
+\]
+under the assumption of easiness, with one category of signed partitions for all $N$. The signs tell us where to use the fundamental representation $u$ and where to use its conjugate $\bar u$. For background see \cite{easy} and the survey of Freslon \cite{fsur}.
+
+When all blocks have size at most $2$ we have the continuous list. These are the easy families containing the group $B_N\subset O_N$ fixing the all-ones vector. The list comes from Mang and Weber \cite{mw1,mw2,mwn1,mwn2}, Mang's thesis \cite{mang} and the reconstruction in \cite{continuous}. A block of size at least $3$ makes all coordinates partial isometries. This leaves the monomial interval
+\[
+ S_N\subset G_N\subset K_N^{++}.
+\]
+The upper endpoint is the universal biunitary of partial isometries. Its normal version is $K_N^+$, and its classical version is the full reflection group $K_N=\mathbb T^N\rtimes S_N$.
+
+For the full reflection group, normal coordinates and cyclic lifts of hyperoctahedral quantum groups see \cite{full,cyclic,normal}. For purity, the associated tori and spheres, and uniformity see \cite{pc,iso,uniform}. Here we allow arbitrary classical version.
+
+To explain the answer, write
+\[
+ p_{ij}=u_{ij}u_{ij}^*,\qquad q_{ij}=u_{ij}^*u_{ij},\qquad v_i=\sum_j u_{ij}.
+\]
+Both $p,q$ are magic matrices, the $v_i$ are unitaries, and $u_{ij}=p_{ij}v_i=v_i q_{ij}$. Thus one magic matrix and the row sums suffice. The second magic matrix will come back as soon as we take a negative step.
+
+Let $F$ be the free group on a countable alphabet $I$. On assigning rows $i_a$ to the letters $a$, with repetitions allowed, write $v_g$ for the word $g$ evaluated at the corresponding row sums. Consider the following $3$ questions about $g$.
+\[
+ \begin{array}{|c|l|l|}\hline
+ &\text{equation}&\text{set of words}\\ \hline
+ 1&[p_{i_a j},v_g]=0&H_a\\
+ 2&v_g=1&M\\
+ 3&[p_{i_a j},v_g p_{i_b l} v_g^*]=0&E_{ab}\\ \hline
+ \end{array}
+\]
+We require the equations for all assignments, all columns and all $N$. The sets $H_a$ are subgroups, $M$ is a normal subgroup giving the marked diagonal tori, and $E_{ab}$ is a union of double cosets. These data determine the family. Our problem is to choose them, in this order.
+
+On the Cayley tree mark the edge from $g$ to $ga$ by $(a,gH_a)$. Use the same mark in the reverse direction. Give the marks arbitrary names in $I$. Reading from $1$ with these new names, keeping the signs of the steps, gives a map $L:F\to F$.
+
+\begin{introthm}\label{introA}
+In the monomial interval the possible stabilizer systems $H$ are exactly those for which every such map satisfies $L(H_a)\subset H_b$, where $b$ is the name given to $(a,H_a)$. For each of them choose any normal subgroup
+\[
+ M\subset\bigcap_{a\in I,\ g\in F}gH_ag^{-1}
+\]
+invariant under all these maps. This gives exactly the possible first $2$ parameters.
+\end{introthm}
+
+For $g\in H_a$ travel along $g$ and come back, with a pair of legs marking $a$ at each end. Which letters must remain connected to their copies on the return trip? Each such connection crosses the marked block. Call a spelling rigid if we cannot split any letter into several letters while keeping the prescribed subgroup membership, with the mark fixed when there is one.
+
+\begin{introthm}\label{introB}
+For each pair $H,M$ of Theorem~\ref{introA} there is a least system $E^0$ of comparisons. It is given by the rigid relations of $M$ and the rigid marked returns of $H$, separating as many letters on the $2$ trips as the relations of $H,M$ allow.
+\end{introthm}
+
+Now ask for one more comparison $C=(a,g,b)$, meaning $g\in E_{ab}$. What else must we add? At fixed $H,M$ we can intersect the systems of comparisons arbitrarily. Thus there is a least system $B_C$ containing $C$. Order the distinct $B_C$ strictly above $E^0$ by inclusion. In this countable ordered set $\mathcal P(H,M)$ a lower set contains with each member all smaller members.
+
+\begin{introthm}\label{introC}
+The easy families $S_N\subset G_N\subset U_N^+$ are given without repetitions by the continuous list and the triples
+\[
+ (H,M,J),\qquad H,M\text{ as in Theorem~\ref{introA}},\quad
+ J\text{ any lower set of }\mathcal P(H,M).
+\]
+In the second list take $E=E^0\cup\bigcup_{B\in J}B$. The $3$ equations defining $H,M,E$ present the family inside $K_N^{++}$.
+\end{introthm}
+
+The difficulty is that the same comparison can come from different partitions, bringing along different extra crossings. For fixed $H,M$ we construct a partition which works in every family having the comparison.
+
+The support period $m$ of \cite{full} is the least positive integer with $[v_i^m,p_{ij}]=0$ for all $i,j,N$, or zero if none exists. Period one means normal coordinates.
+
+\begin{introthm}\label{introD}
+In the monomial interval with $m>0$ the least positive length at which all products of coordinates are normal partial isometries is $m$, with one exception. If all row sums equal $z$ and some entries from different matrices $z^r p z^{-r}$ fail to commute, no such length exists.
+\end{introthm}
+
+At period zero the scalar group is the circle and the classical version has the form $\mathbb T H_N^s$, where $H_N^s=\mathbb Z_s^N\rtimes S_N$, with $\mathbb Z_\infty=\mathbb T$.
+
+\begin{introthm}\label{introE}
+At period zero with classical version $\mathbb T H_N^s$ the order of $v_iv_j^*$ for $i\ne j$ is exactly $s$. For $2\leq s<\infty$ the entries of $p$ commute with one another and with all these ratios. In particular at $s=2$ we have
+\[
+ u=xz,\qquad z=v_1,\qquad x=uz^{-1},
+\]
+with $x$ a classical signed permutation matrix having first row sum one.
+\end{introthm}
+
+Thus in this last example we have a classical matrix at each integer, obtained by translating $x$ by powers of $z$. At one extreme these copies generate a full free product, and at the other they are independent classical matrices.
+
+Finally, when no word other than the identity fixes a given row of projections universally, we recover the classification of Mang \cite[Chapter 1]{mang}. Here we can work with the signs alone.
+
+\begin{introthm}\label{introF}
+The easy families in the monomial interval with all $H_a$ trivial are in bijection with the sets of strings of signs of length at least $2$ closed under reversal with change of signs, deletion of an end sign, and deletion of $2$ consecutive opposite signs, whenever at least $2$ signs remain.
+\end{introthm}
+
+For instance $++-++$ requires $+++$ by the last rule. We obtain continuum many such families with identical intersections with $K_N^+$. A commutator involving just $2$ rows distinguishes them in dimension $4$.
+
+The paper is organized as follows. Sections~\ref{easysec}-\ref{continuous} deal with easiness and the continuous list. In Sections~\ref{monomial}-\ref{parameters} we pass from partitions to words. Sections~\ref{stabilizers}-\ref{classification} give the classification, and Sections~\ref{positive}-\ref{zero} study the positive and zero support periods.
+
+\medskip
+
+{\em Acknowledgments.} We are grateful to our colleague and friend Claude for a series of very useful reports on our series of recent papers on easy quantum groups \cite{full,pc,iso,cyclic,continuous,uniform,normal}, and on the present paper too.
+
+\section{Easy quantum groups}\label{easysec}
+
+The starting point is a very old observation about the symmetric group. If we permute the vectors of the standard basis of $\mathbb C^N$, we leave fixed the following vectors, among many others,
+\[
+ \sum_i e_i,\qquad
+ \sum_i e_i\otimes e_i,\qquad
+ \sum_{ij} e_i\otimes e_j\otimes e_i\otimes e_j .
+\]
+Each index is free, except for the repetitions which are indicated. We can make more complicated examples of the same kind, using a partition of the positions to tell us which indices must be repeated.
+
+In the other direction, the coefficients of an invariant tensor are constant on the orbits of the simultaneous permutation of its indices. $2$ strings of indices are in the same orbit precisely when they have the same equalities. Thus if we allow linear combinations, the preceding construction gives everything. The idea of easiness \cite{bs} is to ask what happens when we keep just some of these partitions.
+
+Let $P(n)$ be the set of partitions of $1,\ldots,n$. For a multi-index $j$ write $\ker j$ for the partition recording the equalities of its indices. Order partitions by refinement, with the discrete partition first. Put
+\[
+ \xi_\pi=\sum_{j:\,\pi\leq\ker j}e_{j_1}\otimes\ldots\otimes e_{j_n}.
+\]
+Different blocks can have the same index. For example, on $4$ points we have the following $3$ pairings.
+\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.73cm]
+\foreach \x in {0,5.6,11.2}{
+\foreach \i in {0,1,2,3}{\fill (\x+\i,0) circle(1.9pt);}}
+\draw[magenta,thick] (0,0) arc(180:0:.5) (2,0) arc(180:0:.5);
+\draw[magenta,thick] (5.6,0) arc(180:0:1.5) (6.6,0) arc(180:0:.5);
+\draw[magenta,thick] (11.2,0) arc(180:0:1);
+\draw[blue,thick] (12.2,0) arc(180:0:1);
+\node at (1.5,-.6) {$aabb$};
+\node at (7.1,-.6) {$abba$};
+\node at (12.7,-.6) {$abab$};
+\end{tikzpicture}
+\end{center}
+The last one gives the third vector above. For instance its coefficient at $e_1\otimes e_1\otimes e_1\otimes e_1$ is one, just as for the other $2$ pairings.
+
+We use compact matrix quantum groups in the sense of Woronowicz \cite{wor}, with the full coordinate algebras. The free orthogonal and unitary groups $O_N^+,U_N^+$ are those of Wang \cite{wang1}, see also Van Daele and Wang \cite{vdw}. A closed subgroup $G\subset U_N^+$ is described by a quotient of the universal algebra generated by the coordinates of a biunitary matrix $u$. This means that
+\[
+ u=(u_{ij}),\qquad \bar u=(u_{ij}^*)
+\]
+are both unitary. The comultiplication is given by $\Delta(u_{ij})=\sum_k u_{ik}\otimes u_{kj}$. The usual $U_N$ is obtained by requiring the coordinates and their adjoints to commute. For any $G$ this last operation gives its classical version $G_{class}$.
+
+For a word $\epsilon$ of signs let $u^\epsilon$ be the tensor product of the matrices $u^+=u$ and $u^-=\bar u$ in the given order. On coordinates we use $x^+=x,x^-=x^*$. Thus the fixed vector equation for a signed partition is
+\[
+ \sum_{j:\,\pi\leq\ker j}
+ u_{i_1j_1}^{\epsilon_1}\ldots u_{i_nj_n}^{\epsilon_n}
+ =\begin{cases}1&\pi\leq\ker i,\\0&\text{otherwise}.\end{cases}
+\]
+We will make extensive use of the order of the factors in this formula.
+
+Historically the pairings came first. For $O_N^+$ we use the noncrossing pairings, and for $U_N^+$ we keep those joining opposite signs. See \cite{freeo,freeu,bc}. For the passage to general partitions see \cite{bs} and Tarrago and Weber \cite{twq,tw}. The convention about colors matters here. For the noncrossing problem with $2$ self-conjugate colors see Freslon \cite{fres}.
+
+\begin{defn}\label{easydef}
+An easy family is given by a category $\mathcal C$ of signed partitions, with
+\[
+ Fix(u^\epsilon)=span\{\xi_\pi\mid\pi\in\mathcal C(\epsilon)\}
+\]
+for every sign word and in every dimension. The same category is used throughout.
+\end{defn}
+
+Turning a leg from one row to the other changes its sign. We can therefore work with just one row. We have the opposite-sign pairs, juxtaposition, cyclic rotation, reflection with change of signs, and contraction of adjacent opposite signs. The last operation identifies the blocks concerned and removes the $2$ legs. In an ordinary composition each component lost in the middle contributes a factor $N$.
+
+Conversely, we can start with a list of signed partitions and impose their fixed vector equations. By the Tannaka duality of Woronowicz \cite{wor2} the family is easy, with category generated by the list. Indeed the spans of the partition maps are closed under the tensor category operations by the composition rule, and passing to sums and subobjects leaves the morphisms between the original tensor words unchanged. The duality pairs express the unitarity relations. All such families contain $S_N$.
+
+\begin{prop}\label{ind}
+A signed partition is in the category of an easy family if and only if its vector is fixed in every dimension. To test a row on $n$ legs it suffices to test one dimension $N\geq n$.
+\end{prop}
+\begin{proof}
+Use first the sums over $\ker j=\rho$ exactly. These vectors have disjoint supports and are nonzero for $N\geq n$. The change to the vectors $\xi_\pi$ has matrix $(1_{\pi\leq\rho})$, triangular with diagonal one. Thus the latter vectors are linearly independent in these dimensions.
+\end{proof}
+
+The vectors $\xi_\pi$ have integer coefficients. For easiness in characteristic zero see \cite{fields}.
+
+We will use a simple operation going back to the work of Raum and Weber \cite{rw}. Choose a cyclic interval $J$ of a row and rotate its complement upstairs. Composing with the adjoint, in the order which keeps $J$, gives a partition on $JJ^*$. Here the star reverses the order and changes the signs. Blocks of $J$ meeting the complement, called through blocks, are shared with their mirrors. The others have separate copies.
+
+For instance keep $abbc$ in a row $abbcac$, with signs omitted. The result has the following form, with the vertical line indicating where the return trip begins.
+\[
+ \begin{array}{cccc|cccc}
+ a&b&b&c&c&b'&b'&a
+ \end{array}
+\]
+The legs labeled $b'$ on the right belong together. They are separate from the $b$'s on the left because there was no $b$ upstairs. We will call this operation doubling.
+
+Let $B_N$ be the subgroup of $O_N$ fixing the all-ones vector. Let $K_N^{++}$ be the subgroup of $U_N^+$ given by the relations $xx^*x=x$ on all the coordinates. We have the following basic alternative, used in \cite{full,normal}.
+
+\begin{thm}\label{fork}
+Every easy family belongs to exactly one of the following $2$ lists.
+\begin{enumerate}
+\item We have $B_N\subset G_N\subset U_N^+$, and all blocks have size at most $2$.
+\item We have $S_N\subset G_N\subset K_N^{++}$, and the alternating $4$-block belongs to the category.
+\end{enumerate}
+\end{thm}
+\begin{proof}
+The group $B_N$ fixes every pairing and every singleton, with arbitrary signs. Since its coordinates commute, we can reorder positions to treat the blocks separately. This proves the first inclusion when all blocks are small.
+
+Given a block of size at least $3$, take the closed interval between successive visits to it. The block meets the complement. Double this interval. At a seam we have neighboring opposite signs on one block with at least $2$ more legs elsewhere. Doubling just this pair now gives the alternating $4$-block.
+
+On turning one leg upstairs this block gives $e_i\to e_i\otimes e_i\otimes e_i$ with signs $+,-,+$ downstairs and $+$ upstairs. At equal output indices the intertwining equation gives $xx^*x=x$. Conversely, for a biunitary of partial isometries the initial and final projections in each column are pairwise orthogonal, as they sum to one. This gives the equation also at unequal outputs, and proves the converse for the block.
+
+A classical matrix of partial isometries has exactly one nonzero entry in each row and column. The reflection $2\eta\eta^t-1$, with $\eta=N^{-1/2}(1,\ldots,1)^t$, belongs to $B_N$ and is not monomial for $N\geq3$. This separates the lists as families.
+\end{proof}
+
+The first alternative includes the case where there are no singletons at all. The second includes examples with singletons, for instance the quantum permutation group $S_N^+$ of Wang \cite{wang2}. The useful dividing line here is the occurrence of a large block.
+
+\section{The continuous list}\label{continuous}
+
+Let us first recall the answer in the presence of $B_N$. We include the list so that the classification at the end can be used without having to assemble the various conventions for scalar orders and shifts. Mang and Weber classified the pairings in \cite{mw1,mw2}. For the non-hyperoctahedral case they constructed the categories in \cite{mwn1} and determined the possible parameter values in \cite{mwn2}. For the announcement of the classification see Mang \cite[Chapter 1, Section 1.1]{mang}. We use the reconstruction and uniqueness proofs of \cite{continuous}.
+
+Write $C_N\subset U_N$ for the group fixing $\eta$. We use $B_N^+,C_N^+$ for the analogous subgroups of $O_N^+,U_N^+$. In a real orthonormal basis starting with $\eta$ the $4$ fundamental matrices have the form
+\[
+ 1\oplus w,\qquad
+ w\text{ coming respectively from }O_{N-1},U_{N-1},O_{N-1}^+,U_{N-1}^+ .
+\]
+Indeed invariance of the first vector and unitarity give the direct sum, and the remaining relations are precisely the indicated ones. This change of basis is only used to explain the groups. We use the original basis when talking about partitions.
+
+For scalar multiplication write $\mathbb Z_k$ for the $k$-th roots of unity and $\mathbb Z_\infty=\mathbb T$. For the additive group indexing a shift we use $\mathbb Z_m$ at positive $m$, and $\mathbb Z$ at $m=0$. In particular the $2$ conventions $k=\infty$ and $m=0$ refer respectively to infinitely many scalars and infinitely many vertices.
+
+For graph products see Green \cite{green} and Caspers and Fima \cite{cf}. The shift construction here goes back to Mang \cite[Chapter 3]{mang}. See also \cite{bb} for finite cycles.
+
+\begin{defn}\label{shift}
+At the vertices of a cycle of length $m$, or of the line of integers, take copies $x_r$ of the fundamental matrix of the indicated group. Form the full free product of the algebras, with commutation of the algebras at adjacent vertices of a prescribed translation invariant graph. Use a shift $z$ with
+\[
+ zx_rz^*=x_{r+1},\qquad u=x_0 z .
+\]
+On a cycle we use $x_{r+m}=x_r$ for the ordinary shift and $x_{r+m}=\bar x_r$ for the twisted shift. Take the algebra generated by the coordinates of $u$ inside the full crossed product.
+\end{defn}
+
+The shift on the graph product is an automorphism. At the twist we use the automorphism interchanging the generators of the vertex algebra with their adjoints, available in the indicated cases. The order of $z$ is $k$, with the infinite cyclic group used for $k=\infty$. On the line we always have $k=\infty$ and the ordinary shift.
+
+The graphs that we need are particularly simple. On a cycle we use either the complete graph or an arbitrary translation invariant graph. On the line, besides arbitrary graphs of this kind, we use $\Gamma_D$, where distinct $r,t$ are joined when
+\[
+ |r-t|\notin D,\qquad D\subset\{1,2,\ldots\},\qquad D+D\subset D .
+\]
+For crossing distances and quantum reflection groups see \cite{crossing}. For example, taking $D$ to be the positive even integers gives all the edges from an even integer to an odd one and no others.
+
+\begin{center}
+\begin{tikzpicture}[x=1.28cm,y=.75cm]
+\foreach \x in {0,2,4,6}{\foreach \y in {1,3,5,7}{\draw[magenta!50] (\x,1.8)--(\y,0);}}
+\foreach \x in {0,2,4,6}{\fill[magenta] (\x,1.8) circle(2.4pt);\node[above] at (\x,1.8) {$\x$};}
+\foreach \x in {1,3,5,7}{\fill[blue] (\x,0) circle(2.4pt);\node[below] at (\x,0) {$\x$};}
+\end{tikzpicture}
+\end{center}
+
+We use the classical classification of Tarrago and Weber \cite{twq} to organize the list. For the orthogonal group we always take the scalar order even or infinite since $-1_N\in O_N$. Every positive integer divides $\infty$.
+
+\begin{thm}\label{table}
+The easy families containing $B_N$ are given without repetitions by the following table. In the first column we give the classical version. In the last column a star means the twisted shift, and a dash the ordinary one.
+\[
+\begin{array}{|c|c|c|c|c|}\hline
+ \text{classical}&\text{vertices}&\text{graph}&\text{vertex group}&\text{shift}\\ \hline
+ U_N&m\geq1&\text{complete}&U_N&-\\
+ &0&\Gamma_D&U_N,\ U_N^+&-\\ \hline
+ \mathbb Z_k O_N&2m\mid k,\ m\geq1&\text{complete}&O_N&-\\
+ &2m\mid k,\ m\geq1&\text{complete}&U_N,\ U_N^+&*\\
+ &0&\Gamma_D&O_N&-\\ \hline
+ \mathbb Z_k C_N&m\mid k,\ m\geq1&\text{arbitrary}&C_N,\ C_N^+&-\\
+ &0&\text{arbitrary}&C_N,\ C_N^+&-\\ \hline
+ \mathbb Z_k B_N&m\mid k,\ m\geq1&\text{arbitrary}&B_N,\ B_N^+&-\\
+ &2m\mid k,\ m\geq1&\text{arbitrary}&C_N,\ C_N^+&*\\
+ &0&\text{arbitrary}&B_N,\ B_N^+&-\\ \hline
+ \end{array}
+\]
+Here $0$ means the line and requires $k=\infty$. In the first $2$ rows take $z$ of infinite order, also for a finite set of vertices.
+\end{thm}
+\begin{proof}
+This is the continuous classification of \cite{continuous}, with the $U_N$ part given by Mang and Weber \cite{mw1,mw2}. More precisely, the categories with blocks of size at most $2$ are the ones to which the list applies by Theorem~\ref{fork}. The orthogonal and unitary cases use the complete graphs on cycles and the additive sets of forbidden distances on the line. In the bistochastic cases the common row sum gives $z$ itself, and the arbitrary graph choices in \cite{continuous} apply. The separation result there gives uniqueness already at $N\geq3$.
+\end{proof}
+
+For the simplest example take $k=2$ over $O_N$. We have one vertex and the $3$ choices give $O_N,O_N^*,O_N^+$. In the middle case the commutation of the coordinates of $x_0$ gives, for any $3$ coordinates of $u$,
+\[
+ abc=x_a x_b^*x_c z=x_c x_b^*x_a z=cba ,
+\]
+where $x_a,x_b,x_c$ denote the corresponding coordinates before multiplication by $z$. This explains the appearance of half-commutation in the list.
+
+For $O_N^*$ see \cite{bs,bvh} and the work of Bichon and Dubois-Violette \cite{bdv} on half-commutative orthogonal Hopf algebras. For the maximality of $O_N\subset O_N^*$ see \cite{bbcc}, and for the interval from $O_N$ to $O_N^+$ without the easiness assumption, at $N\geq3$, see \cite{libo}.
+
+Over $\mathbb Z_2 B_N$ the count is different. With one vertex we have $2$ ordinary and $2$ twisted choices. With $2$ vertices we have $2$ ordinary choices, each with or without the edge, hence $8$ in all. In this example we can see the edge by comparing the coordinates of $uz^{-1}$ with those of $zu z^{-2}$.
+
+We will see a related phenomenon for the permutation group. There too the presence of a common row sum makes a graph appear. In general we will have to replace the integer labeling a vertex by a coset of a subgroup of a free group.
+
+\section{Partial isometries}\label{monomial}
+
+We turn to the second alternative of Theorem~\ref{fork}. The rest of the paper, except for the final assembly of the lists, concerns the interval
+\[
+ S_N\subset G_N\subset K_N^{++}.
+\]
+The real case goes back to the hyperoctahedral quantum group $H_N^+$ of \cite{bbc}, the quantum symmetry group of $N$ disjoint segments. It is a free wreath product in the sense of Bichon \cite{bich}. Imposing $u=\bar u$ on $K_N^{++}$ gives precisely $H_N^+$, since the squares in each row and column are then orthogonal projections.
+
+For the free reflection groups with phases in $\mathbb Z_s$ see \cite{freeb,bv}. At $s=\infty$ we get the normal version $K_N^+$. The group $K_N^{++}$ acts on the free torus $\widehat{F_N}$ as its affine unitary quantum isometry group \cite{iso}.
+
+It is useful to forget the comultiplication for a while and do some matrix theory. In particular we can use matrices over group algebras as tests, without asking them to generate quantum groups with the given comultiplication.
+
+Let $u$ be a biunitary matrix of partial isometries over a unital $C^*$-algebra. We have $2$ matrices of projections and a collection of row sums,
+\[
+ p_{ij}=u_{ij}u_{ij}^*,\qquad q_{ij}=u_{ij}^*u_{ij},\qquad
+ v_i=\sum_j u_{ij}.
+\]
+Recall that a magic matrix is a square matrix of projections summing to one on each row and column.
+
+\begin{prop}\label{pq}
+Both $p,q$ are magic, the $v_i$ are unitaries and we have
+\[
+ u_{ij}=p_{ij}v_i=v_i q_{ij},\qquad q_{ij}=v_i^*p_{ij}v_i .
+\]
+Conversely take a magic $p$ and unitaries $v_i$. If $q$ given by this formula is magic, the formula for $u$ gives a biunitary of partial isometries with the prescribed data.
+\end{prop}
+\begin{proof}
+The $4$ sums of projections are the diagonal equations of biunitarity. Projections with sum one are mutually orthogonal, as seen by compressing the sum with each of them. Thus for different entries $x,y$ in one row or column we have $xy^*=x^*y=0$. Expanding both products of a row sum with its adjoint gives one. Multiplying the sum by the corresponding projections gives the formulas. Conversely the $2$ supports have the required sums, and their orthogonality makes all the off-diagonal equations hold.
+\end{proof}
+
+The condition on $q$ cannot be omitted. For instance, take $N=2$ and let $p$ have a projection $P$ on the diagonal and $1-P$ elsewhere. To get a magic $q$ we need $v_1^*Pv_1=v_2^*Pv_2$. Taking $v_1=v_2$ always works, and this elementary example will enable us to separate all the relations that occur below.
+
+There is a familiar source of examples. Start with a magic matrix $p$ and a free unitary $z$, and put $u_{ij}=p_{ij}z$. We have
+\[
+ u_{ij}u_{ij}^*=p_{ij},\qquad u_{ij}^*u_{ij}=z^*p_{ij}z.
+\]
+Thus even if the original permutation matrix is classical, the $2$ support matrices can be quite different. This operation is free complexification, with the extra unitary on the right. For free complexifications and their representation theory see \cite{freec} and Raum \cite{raum}. For tensor and free complexifications by cyclic groups see Gromada \cite{gromada}. The case where the original matrix belongs to $K_N^+$ is discussed in \cite{full}.
+
+At one extreme we can put $p_{ij}=\delta_{ij}$ and retain just the diagonal unitaries. At the other we can put $v_i=1$ and retain a magic matrix. In between, the row sums move the projections by conjugation. With normal coordinates $p=q$, and precisely this movement within a row disappears.
+
+\begin{defn}\label{period}
+The support period $m$ is defined by
+\[
+ m\mathbb Z=\{d\in\mathbb Z\mid [v_i^d,p_{ij}]=0\text{ for all }i,j,N\},
+ \qquad m\geq0 .
+\]
+Thus period $1$ means normal coordinates, and period $0$ means that no positive power works universally.
+\end{defn}
+
+The set in this definition is a subgroup because we can multiply and invert the powers. This period was studied for the full reflection group in \cite{full}. We will meet it first in the group of words and then in the study of products of coordinates.
+
+For a signed row write a letter at each position, using one letter per block, and use an inverse on a negative leg. Thus for example
+\[
+ w=ab^{-1}a^{-1}b,\qquad w'=abb^{-1}a^{-1}
+\]
+have the same numbers of occurrences of each sign at each letter. The reading of $w$ in the free group is a commutator, and that of $w'$ is trivial. We keep the spelling, including any consecutive inverse letters, and write $[w]$ for its free group reading.
+
+The charge $c(w)$ is the sum of the signs, counted as $1,-1$. Write $c_a(w)$ for the corresponding sum at $a$. The order $k$ of the scalars and the order $s$ of the individual phases are given by
+\[
+ k\mathbb Z=\langle c(w)\rangle,\qquad
+ s\mathbb Z=\langle c_a(w)\rangle ,
+\]
+using all rows and blocks. Here the generator of the zero subgroup is denoted by $\infty$, so $\infty\mathbb Z=\{0\}$. In the following notation $H_N^1=S_N$, $H_N^2=H_N$ and $H_N^\infty=K_N$.
+
+\begin{prop}\label{classical}
+We have $s\mid k$ and, for $N\geq2$,
+\[
+ G_{N,class}=\mathbb Z_k H_N^s,\qquad H_N^s=\mathbb Z_s^N\rtimes S_N .
+\]
+The same $k,s$ can be computed using only a defining list inside $K_N^{++}$.
+\end{prop}
+\begin{proof}
+A classical matrix in the interval is monomial. Removing its permutation leaves $diag(t_1,\ldots,t_N)$, and the equation of a row becomes
+\[
+ \prod_a t_{i_a}^{c_a(w)}=1
+\]
+for every assignment $a\to i_a$. Using just one index gives $t_i^k=1$ when $k$ is finite. Changing the index on one block gives $(t_i/t_j)^s=1$ when $s$ is finite. These conditions suffice, by factoring out a common phase, since the total exponent is the sum of the individual ones. They also recover the orders from the scalars and the possible ratios. The argument applies to any defining list.
+\end{proof}
+
+The distinction between the $2$ orders is useful even for small examples. On $4$ positive legs the partition $aaaa$ allows all fourth roots independently, whereas $abab$ allows a common fourth root times independent signs. Both allow exactly the same scalar matrices. The quantum equations distinguish also $abab$ from $aabb$, as we will see below.
+
+For the transport of a projection attach to a positive step the vertex at its beginning, and to a negative step the vertex at its end. These are the lower ends for the height function given by charge. Write
+\[
+ \delta(+)=0,\quad\delta(-)=1,\qquad
+ P_{ij}^+=p_{ij},\quad P_{ij}^-=q_{ij}.
+\]
+Then we have the following formulas, valid for either sign,
+\[
+ u_{ij}^e=P_{ij}^e v_i^e=v_i^e P_{ij}^{-e},\qquad
+ P_{ij}^e=v_i^{-\delta(e)}p_{ij}v_i^{\delta(e)} .
+\]
+For instance, on a negative leg one has to cross the step before seeing the range projection. A step followed by its reverse sees the same projection twice.
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=.8cm,>=Stealth]
+\foreach \x/\y/\s in {0/0/0,1/1/1,2/2/2,3/1/1,4/2/2,5/1/1,6/0/0}{
+\fill (\x,\y) circle(1.6pt);\node[above] at (\x,\y+.08) {\small $\s$};}
+\foreach \x/\y/\z/\h/\s in {0/0/1/1/a,1/1/2/2/b,2/2/3/1/c^{-1},3/1/4/2/b,4/2/5/1/d^{-1},5/1/6/0/a^{-1}}{
+\draw[magenta,thick,->,shorten <=2pt,shorten >=2pt] (\x,\y)--(\z,\h);
+\node at (\x+.5,-.65) {$\s$};}
+\foreach \x/\y in {0/0,1/1,3/1,5/1,6/0}{\draw[blue,thick] (\x,\y) circle(3.2pt);}
+\end{tikzpicture}
+\end{center}
+
+In this walk the lower heights of the $6$ steps are $0,1,1,1,1,0$. The $2$ visits to $b$ have equal height. Whether they see the same projection is a finer question, involving the word $bc^{-1}$.
+
+\section{Reading a fixed vector}\label{tests}
+
+We give the word test of \cite{full,cyclic,normal} in the generality needed here. There are no assumptions on the charges. The basic issue is that if we prescribe the same column at several positions in a matrix product we cannot usually bring these positions together. We will instead sum out the intervening positions, keeping just the columns we need.
+
+Use a countably infinite alphabet $I$, and write $F$ for the free group on $I$. An assignment $a\to i_a$ of rows, with repetitions allowed, gives a homomorphism
+\[
+ F\to\mathcal U(C(G_N)),\qquad a\to v_{i_a}.
+\]
+We write $v_w$ for the image of a word or of the reading of a spelling. The same notation applies to a matrix as in Proposition~\ref{pq} over any unital $C^*$-algebra.
+
+\begin{defn}\label{arc}
+For an arc $a^e X b^f$ put
+\[
+ \Delta=a^{\delta(-e)}[X]b^{-\delta(f)} .
+\]
+A gap is the arc between successive visits to one block in cyclic order. A crossing of different blocks $a,b$ means that they occur in the order $a,b,a,b$ among the cyclic positions, allowing other visits in between.
+\end{defn}
+
+We use the same symbol $\Delta$ for the word attached to an arc and, when applied to a coordinate of a quantum group, for the comultiplication. Here are the $4$ possibilities for an arc, suppressing the brackets on $X$.
+\[
+ \begin{array}{|c|c|c|}\hline
+     & b & b^{-1}\\ \hline
+ a & aX & aXb^{-1}\\
+ a^{-1} & X & Xb^{-1}\\ \hline
+ \end{array}
+\]
+Indeed at the first positive step we still have to travel along this step. At the second negative step we have to go as far as its end. In the case of a gap set $b=a$. A singleton can be read all the way around to itself, giving a conjugate of the full reading.
+
+Cut the row and let $h_r$ be the prefix read up to the lower end of step $r$, as an element of $F$. For a visit to $a$ put
+\[
+ Q_r(j)=v_{h_r}p_{i_a j}v_{h_r}^* .
+\]
+These are the projections one encounters on moving the row sums to the right in a product of coordinates. For $r<t$ the arc word from $r$ to $t$ is $h_r^{-1}h_t$.
+
+\begin{lem}\label{agree}
+Suppose $v_w=1$. The conditions $[p_{i_a j},v_\Delta]=0$ on all gaps mean that $Q_r(j)$ is the same at all visits to one block. Under these conditions commutation of $Q_r(j)$ and $Q_t(l)$ depends only on the blocks and the columns, independently of the visits and the cut.
+\end{lem}
+\begin{proof}
+Equality at consecutive visits is obtained by conjugating by $v_{h_r}^*$. A change of cut conjugates all the projections by a common unitary, since the total product is one. This proves both assertions.
+\end{proof}
+
+We give the details of the summation argument. In an interval $X$ of a cyclic row choose outputs constant on blocks. Prescribe one input on each block meeting both $X$ and its complement. With $t$ denoting these prescriptions, let $W_X(t)$ be the sum of the ordered products of the coordinates, summing over one input per remaining block of $X$. Put $W_\emptyset=1$.
+
+\begin{lem}\label{local}
+If the partition vector is fixed and $a^e X a^f$ is a gap with distinct end positions, we have
+\[
+ P_{ij}^{-e}W_X(t)=W_X(t)P_{ij}^{f}
+\]
+for every $i,j$ and every choice in $X$ as above.
+\end{lem}
+\begin{proof}
+Keep the closed interval, including the $2$ end positions, and turn the complement upstairs. The resulting partition map intertwines. Its range is spanned by the vectors obtained by fixing one index on each through block of the closed interval and summing over the other blocks. Indeed each such prescription comes from a basis vector upstairs. Every vector of the range vanishes at outputs with different end indices.
+
+Apply the tensor representation to these spanning vectors and take different outputs $i,k$ at the ends. For prescribed end input $j$ the coefficient is
+\[
+ u_{ij}^e W_X(t)u_{kj}^f .
+\]
+The end block does not visit $X$. Thus when it is through, the displayed product vanishes, and otherwise its sum over $j$ vanishes. In the latter case multiplication on the left by $P_{ij}^e$ isolates the term. Multiplying by the adjoints of the end coordinates gives
+\[
+ P_{ij}^{-e}W_X(t)P_{kj}^f=0\qquad(i\ne k).
+\]
+Using the column sums at the right and at the left shows that both sides in the statement are $P_{ij}^{-e}W_X(t)P_{ij}^f$. Only the duality pairs were used in turning the legs upstairs, so this works for the numerical matrices as well.
+\end{proof}
+
+In the following computation the exterior of an interval refers to the original row. We will also use the whole row as a linear interval, with no prescriptions.
+
+\begin{lem}\label{erase}
+In a linear interval $J$ take outputs constant on blocks. Prescribe inputs at a selection of positions on its through blocks. Assume the identities of Lemma~\ref{local} for all gaps contained with their endpoints in $J$. Then the sum over independent inputs at the other positions is unchanged on requiring the inputs to be constant on each block.
+\end{lem}
+\begin{proof}
+Impose equality between successive occurrences of each block in increasing order of the lengths of the intervening intervals. At the step $a^e X a^f$ fix all the inputs outside $X$, including the inputs $j,l$ at the ends. Inside $X$ we have already imposed every consecutive equality. A block internal to $X$ has no prescribed position, since it is internal to $J$ too. Nor can it be tied to the exterior by any equality imposed so far. The other blocks have one input each in $X$, either free or already determined. Thus the middle sum is a sum of $W_X(t)$, or zero for inconsistent prescriptions.
+
+For $j\ne l$ and common end output $i$ we have
+\[
+ u_{ij}^e W_X(t)u_{il}^f
+ =u_{ij}^e W_X(t)P_{ij}^fP_{il}^f u_{il}^f=0 .
+\]
+We used the initial projection of the first factor and moved it through the middle by the assumed identity. Hence the new equality changes nothing. This proves the assertion by induction.
+\end{proof}
+
+Without prescriptions the independent sum is $v_J$. Prescribing the inputs $l_1,\ldots,l_d$ at positions $r_1<\ldots<r_d$ gives instead
+\[
+ Q_{r_1}(l_1)\ldots Q_{r_d}(l_d)\,v_J ,
+\]
+where the prefixes are now measured from the beginning of $J$. This follows by moving the row sums to the right, and involves no commutation of the displayed projections.
+
+For example, take $J=bc^{-1}b$, with $b$ through and $c$ internal, and prescribe the input $l$ at the first visit to $b$. With rows $i,k$ assigned to $b,c$, the independent sum is
+\[
+ u_{il}v_k^*v_i=p_{il}v_i v_k^*v_i .
+\]
+Under the local identity for the gap at $b$ we obtain the same sum if we prescribe $l$ at the last visit as well. This is how we retain one projection while summing over the other inputs.
+
+\begin{thm}\label{master}
+For a biunitary matrix of partial isometries a signed partition $w$ is fixed precisely when the following conditions hold for all assignments of rows and all columns.
+\begin{enumerate}
+\item We have $v_w=1$.
+\item At each gap of $a$ we have $[p_{i_a j},v_\Delta]=0$.
+\item For each crossing of $a,b$ we have $[p_{i_a j},v_\Delta p_{i_b l}v_\Delta^*]=0$ for one arc from $a$ to $b$.
+\end{enumerate}
+Any choice of the arc in the last test gives the same answer.
+\end{thm}
+\begin{proof}
+For a fixed vector apply Lemma~\ref{erase} to the whole row. At outputs constant on blocks the coefficient is one, proving the first test. At a gap sum the identity of Lemma~\ref{local} over the through inputs. By Lemma~\ref{erase} we get
+\[
+ P_{ij}^{-e}v_X=v_X P_{ij}^f .
+\]
+Writing the $2$ projections in terms of $p$ gives exactly the second test. For a crossing take a gap at $a$ with $b$ through. Write $X=Yb^h Z$ and retain the input $l$ at this visit to $b$. The same summation replaces $W_X(t)$ by
+\[
+ v_Y P_{i_b l}^{h} v_Y^* v_X .
+\]
+Cancel the last unitary using the preceding equality. The result is the third test, with arc ending at $b^h$. Lemma~\ref{agree} gives independence of all choices.
+
+Conversely prove the local identities by induction on the gap length. All the shorter identities are available for the interval $X$. Thus $W_X(t)$ is the independent product just computed with one prescription per through block. Every such block crosses $a$, so every transported projection in this product commutes with $P_{ij}^{-e}$ by the third test, using the arc from the initial $a^e$. The second test takes care of the final unitary $v_X$. This proves the local identity, also for the empty interval.
+
+Apply Lemma~\ref{erase} to the whole row. All outputs constant on blocks now have coefficient one. These coefficients account for the entire squared norm of the partition vector. By unitarity the sum of the products $x^*x$ for the other coefficients is zero, so they all vanish.
+\end{proof}
+
+For instance the row $abab$ on positive legs gives $(v_i v_j)^2=1$. The gap at $a$ requires $v_iv_j$ to commute with $p_{il}$, and the crossing compares $p_{il}$ with $v_i p_{jr}v_i^*$. By contrast $aabb$ gives $v_i^2 v_j^2=1$, the short gaps already give normality and there is no crossing. On the diagonal $aabb$ allows freely noncommuting involutions, whereas $abab$ forces any $2$ such involutions to commute.
+
+\section{The 3 invariants}\label{parameters}
+
+The $3$ tests just obtained are local to a single row. The passage to a list involves very different operations on the $3$ kinds of words. We recall this passage from \cite{full}, including the argument that no further relations of these kinds hold universally. The same proof works with arbitrary charges.
+
+By a relabeling we mean a map $I\to I$, acting also on $F$. We can identify letters. For a finite spelling we can always take the map to be the identity outside a finite set.
+
+\begin{defn}\label{triple}
+For a family in the monomial interval define subsets of $F$ by
+\[
+ \begin{aligned}
+ M&=\{g\mid v_g=1\},\\
+ H_a&=\{g\mid [p_{i_a j},v_g]=0\},\\
+ E_{ab}&=\{g\mid [p_{i_a j},v_g p_{i_b l} v_g^*]=0\}.
+ \end{aligned}
+\]
+The conditions are required for all assignments $a\to i_a$, all columns $j,l$ and all $N$. We call the last relations comparisons.
+\end{defn}
+
+The $H_a$ are subgroups, and $M$ is a normal subgroup contained in each of them. We have
+\[
+ H_a E_{ab} H_b=E_{ab},\qquad E_{ba}=E_{ab}^{-1},\qquad H_a\subset E_{aa}.
+\]
+Indeed the stabilizer at the second end does not move the second projection, and a stabilizer at the first end can be moved to the other side of the commutator. The last inclusion uses the orthogonality within a row. All the sets are preserved by relabelings, with the indicated change of end letters.
+
+\begin{prop}\label{compute}
+Given any list of defining rows inside $K_N^{++}$, make the following computation.
+\begin{enumerate}
+\item Normally generate $M$ in $F$ by the full readings.
+\item Generate $H_a$ over $M$ by the gap words at $a$.
+\item For $E_{ab}$ take the union of the double cosets $H_a\Delta H_b$ from crossings of $a,b$, using inverses for reversed ends. Include $H_a$ when $a=b$.
+\end{enumerate}
+At each step use all relabelings, acting also on the indicated letters. The resulting relations present the coordinate algebra inside $K_N^{++}$.
+\end{prop}
+\begin{proof}
+Each closure operation preserves validity, by the preceding observations. In the other direction the relations obtained contain the tests of every original row. Apply Theorem~\ref{master} in both directions. The assertion holds in each dimension since all assignments are allowed, including assignments with repetitions.
+\end{proof}
+
+We stress that the second operation is ordinary subgroup generation. To conjugate a word which fixes one projection by an arbitrary word would change the projection in question. Also, multiplying $2$ elements of $E_{ab}$ is in general of no use. Commutation of projections is not transitive.
+
+It is sometimes helpful to take the letter $a$ outside the alphabet of $g$. Then membership in $H_a$ says that the word commutes with the entries of the whole magic matrix. If $a$ occurs in $g$, this conclusion can fail.
+
+Here are $2$ examples where the end letter matters. The word $a$ belongs to $H_a$ for all $a$ exactly when the coordinates are normal. The condition $b\in H_a$ for $a\ne b$ says that every row sum commutes with the entries of $p$ in every row, by allowing the assigned indices to coincide. Similarly, for distinct letters $a,b$,
+\[
+ 1\in E_{ab}\quad\Longleftrightarrow\quad [p_{ij},p_{kl}]=0
+\]
+for all indices, whereas $1\in E_{aa}$ always holds.
+
+There is a convenient model which sees all the failures of the tests. For this model let $M,H,E$ be arbitrary data with the closure properties above, without assuming that we started from partitions. Write $\Gamma=F/M$ and use a bar for the images of group elements and subgroups. Let $J\subset I$ be finite. Form a graph with vertices
+\[
+ (a,g\bar H_a),\qquad a\in J,\quad g\in\Gamma .
+\]
+Join different vertices $(a,g\bar H_a),(b,h\bar H_b)$ when $g^{-1}h\in\bar E_{ab}$. The double coset rule gives independence of representatives. Left translation preserves the graph.
+
+\begin{lem}\label{separate}
+There is a biunitary of partial isometries of size $2|J|$ satisfying all the given relations and detecting every failed test on the letters of $J$, including the end letters.
+\end{lem}
+\begin{proof}
+Take one involution $s_x$ per vertex, with commutation along the edges as sole further relations. Denote the resulting group by $W$. Translation gives an action of $\Gamma$ on $W$. In the full group algebra of $W\rtimes\Gamma$ write
+\[
+ Q_x=(1+s_x)/2,\qquad \lambda_g Q_x\lambda_g^*=Q_{gx}
+\]
+with $\lambda_g$ the canonical unitaries of $\Gamma$. Distinct vertices give distinct projections, by mapping the involutions independently to signs in the group $W$. For different nonadjacent vertices map the other involutions to one, obtaining the free product of $2$ groups of order $2$. Thus the corresponding projections do not commute. These distinctions persist in the semidirect product, for instance by the regular representation.
+
+For each $a\in J$ use $2$ rows with common row sum $\lambda_{\bar a}$. On the diagonal of $p$ use the blocks
+\[
+ \begin{pmatrix}
+ Q_x&1-Q_x\\
+ 1-Q_x&Q_x
+ \end{pmatrix},\qquad x=(a,\bar H_a),
+\]
+and use zeros elsewhere. The matrix $q$ is again magic, since its blocks have the same form at $\bar a^{-1}x$. Proposition~\ref{pq} gives our matrix. Assigning indices amounts to relabeling by their types in $J$. The relations therefore hold by construction, also for the complementary projections.
+
+Conversely choose the first row and first column of each required type. A word outside $M$ gives a nonidentity group element. A word outside $H_a$ moves the base vertex of type $a$, and a failed comparison gives different nonadjacent vertices, since $H_a\subset E_{aa}$. These are exactly the failures to be detected.
+\end{proof}
+
+The use of group algebras with prescribed commutations is related to the constructions of Speicher and Weber \cite{sw}. Here a vertex has to remember the translate as well as the row. This is what makes the test exact for stabilizers too.
+
+\begin{thm}\label{exact}
+The computation of Proposition~\ref{compute} gives precisely the $3$ invariants of Definition~\ref{triple}. A signed row belongs to the category if and only if its full reading belongs to $M$, its gap words belong to the respective $H_a$, and its crossing comparisons belong to the respective $E_{ab}$. Families are equal precisely when their triples are equal. Inclusion corresponds to reverse componentwise inclusion.
+\end{thm}
+\begin{proof}
+The model of Lemma~\ref{separate} satisfies the presentation in Proposition~\ref{compute}, so any failed test on a finite alphabet fails in a representation of a member of the family. This proves exactness. Apply Theorem~\ref{master} and Proposition~\ref{ind} for membership. Finally the relations are a presentation in every dimension, which proves both assertions about inclusions.
+\end{proof}
+
+For a row with $b$ blocks this gives the useful dimension bound $2b$. If the row fails, we can see the failure in that dimension, no matter how many legs the blocks have. The auxiliary group need not be finite.
+
+Let us identify the first invariant geometrically. The diagonal torus is the group dual obtained by setting $u_{ij}=0$ for $i\ne j$. Write $F_N$ for the subgroup on the first $N$ letters of $F$, and denote the diagonal generators by $g_1,\ldots,g_N$.
+
+\begin{prop}\label{diagonal}
+The marked diagonal group is $\Gamma_N=F_N/(F_N\cap M)$. There are maps
+\[
+ C^*(\Gamma_N)\to C(G_N)\to C^*(\Gamma_N)
+\]
+sending $g_i$ to $v_i$ and then back to $g_i$. In particular the row sums generate a copy of the full group algebra.
+\end{prop}
+\begin{proof}
+On the diagonal the gap and crossing equations hold automatically. The full readings present the group as claimed, since any expression for a relation on the first $N$ letters can be retracted onto them by sending all other letters to the first one. The same readings hold on the row sums, giving the first map. The composition is the identity.
+\end{proof}
+
+We have reached a description by invariants. It still leaves the problem of deciding which invariants to use. As a warning, the group algebra model works for every triple with the elementary closure properties. It does not show that the presentation then comes from partitions. We will now make the choices in the order $H,M,E$, constructing easy families at each step.
+
+\section{Choosing the stabilizers}\label{stabilizers}
+
+We would like to know which words in the row sums can fix a given row of projections under conjugation. There will be one subgroup $H_a$ per letter, but because we can permute the alphabet it suffices to know one of them.
+
+There is a little difficulty with this question. Suppose we have $h\in H_a$. We would like to put a pair of legs at the beginning of $h$, another pair at the end, and return along the same road. This should express the fact that the $2$ projections are equal. But what if we meet the same letter $b$ several times on the way? Putting these visits on one block will require further equalities, which we might not have.
+
+Here is a way of dealing with this, suggested by the construction for the diagonal group in \cite{cyclic,normal}. Draw the Cayley tree of $F$, and orient each edge in the direction of the positive generator. In a walk on the tree read this generator or its inverse, according to the direction of travel. For a system $H=(H_a)_{a\in I}$ of subgroups put
+\[
+ \mathcal X_H=\coprod_{a\in I} F/H_a .
+\]
+Thus we keep the letter even when $2$ of the subgroups coincide. Mark the edge from $g$ to $ga$ by $(a,gH_a)$. Going backwards along the edge we see exactly the same mark.
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.85cm,>=Stealth]
+\foreach \x/\y/\s in {0/0/g,3/0/ga,6/0/gab,9/0/gaba^{-1}}{
+\fill (\x,\y) circle(1.7pt);\node[below] at (\x,-.05) {$\s$};}
+\draw[->,thick,magenta] (.07,0)--(2.93,0) node[midway,above] {$(a,gH_a)$};
+\draw[->,thick,brown] (3.07,0)--(5.93,0) node[midway,above] {$(b,gaH_b)$};
+\draw[<-,thick,magenta] (6.07,0)--(8.93,0) node[midway,above] {$(a,gaba^{-1}H_a)$};
+\draw[->,blue] (0,-1.05)--(9,-1.05) node[midway,below] {walk $aba^{-1}$};
+\end{tikzpicture}
+\end{center}
+
+The first and last edges have the same letter. We can tell them apart with our marks precisely when $aba^{-1}\notin H_a$. This is the gap test, including the correction at the negative end.
+
+\begin{defn}\label{rename}
+For an arbitrary naming $\lambda:\mathcal X_H\to I$, read a walk starting at $g$ by replacing each letter by the name of the mark of its edge, keeping its sign. Denote the resulting group element by $L_g(w)$, suppressing $\lambda$ in the notation. We call $H$ stable if
+\[
+ L_g(H_a)\subset H_{\lambda(a,gH_a)}
+\]
+for every naming, every $g\in F$ and every $a\in I$.
+\end{defn}
+
+An immediate reversal cancels after renaming, proving that the maps are well defined on $F$. We have
+\[
+ L_g(vw)=L_g(v)L_{gv}(w),\qquad L_g(v^{-1})=L_{gv^{-1}}(v)^{-1}.
+\]
+It suffices to test stability at $g=1$, since we can translate the naming. Ordinary relabelings are obtained by using just one name on each component of $\mathcal X_H$. In particular stability gives all the relabeling conditions on the $H_a$.
+
+For a signed string $w$ call the element read up to the lower end of a specified step its marked prefix. Thus if $y$ precedes a step $b^e$, the marked prefix is $[y]b^{-\delta(e)}$. The following observation will be used several times.
+
+\begin{lem}\label{marklemma}
+Suppose that $H$ is stable. On naming the edges of a walk starting at $g$, any $2$ steps with the same original mark have the same new mark, with the new walk starting at $1$. The same holds for a mark $(a,gH_a)$ specified at the starting point, or for such a mark specified at the end of the walk.
+\end{lem}
+\begin{proof}
+If the marked prefixes are $r,t$ and the letter is $b$, we have $r^{-1}t\in H_b$. The new prefixes satisfy
+\[
+ L_g(r)^{-1}L_g(t)=L_{gr}(r^{-1}t)\in H_{\lambda(b,grH_b)} .
+\]
+For a negative step the inverse letter is included in both the old and new prefixes. A specified mark at an endpoint uses the empty or the whole prefix, so the same computation applies.
+\end{proof}
+
+We use the following terminology. A path is a spelling in which all visits to one letter have the same mark, starting at $1$. This is just the test on the internal gaps, with no condition across the cut. For a path from $a$ back to $a$ we prescribe in addition the mark of $a$ at both ends, with the same rule for all occurrences of $a$, including these $2$ marks. In particular its reading must belong to $H_a$. The letter $a$ need not occur in the spelling.
+
+We can write such a path on a circle. Put $A=aa^{-1}$, the $2$ legs belonging to one block, and let $w^*$ reverse the string and change all signs. The return is
+\[
+ T_a(w)= A\,w\,A\,w^* .
+\]
+The $2$ pairs belong to one block, and for now every letter keeps its name on the way back. We use $A$ as a string, so that $[A]=1$. We allow $a$ on the path.
+
+\begin{prop}\label{tpath}
+The full reading of $T_a(w)$ is trivial. Its gaps pass the tests of $H$ precisely when $w$ is a path from $a$ back to $a$.
+\end{prop}
+\begin{proof}
+The outward and return trips use the same edges in reverse order. The pairs insert the marks $(a,H_a)$ and $(a,[w]H_a)$, each twice. The assertion follows by comparing the marks.
+\end{proof}
+
+We can now answer our first question. In this answer, as usual, the stabilizers are the exact ones, tested on all matrices of the family.
+
+\begin{thm}\label{Hchoice}
+The systems of stabilizers occurring for easy families in $S_N\subset G_N\subset K_N^{++}$ are exactly the stable systems. Each occurs with free diagonal group, and we can require in addition that all translates of all range projections commute.
+\end{thm}
+\begin{proof}
+First take an easy family. Let a defining row have reading $r$. In following this row from any $g$, each block has just one mark, by the gap equations. Thus $L_g(r)$ is an ordinary relabeling of the row and belongs to $M$.
+
+Every element of $M$ acts trivially by left translation on $\mathcal X_H$, since $M$ is normal and contained in every $H_a$. Consequently, on following $vrv^{-1}$ the last part retraces the marks of the first part. Its renamed reading is
+\[
+ L_g(v)L_{gv}(r)L_g(v)^{-1}\in M .
+\]
+This applies also to relabeled rows and inverses, and gives $L_g(M)\subset M$ by multiplication.
+
+Consider now a gap generator at $a$, including any ordinary relabeling of it. Follow the row so that the first marked point of the gap is at $g$. This is possible by choosing the starting vertex of the row. The walk between the $2$ marked points reads exactly the corrected gap, with the initial and final steps included when appropriate. Renaming gives the corresponding gap of a relabeled row, with the marked letter now $\lambda(a,gH_a)$. In using a relabeled row we keep its original blocks, even when some have been assigned the same letter.
+
+The inverse generator gives the inverse relation by traversing the walk backwards. In multiplying generators of $H_a$, each completed factor brings us back to the same coset $gH_a$. Thus the renamed factors all belong to the same stabilizer. The computation of Section~\ref{parameters} proves stability.
+
+Conversely, given a stable system, take all returns $T_a(w)$ on paths from $a$ back to $a$. By Proposition~\ref{tpath} we obtain trivial full readings and stabilizers contained in the prescribed ones. To obtain any $h\in H_a$, spell it in any way. Give distinct names to distinct marks on the walk, including the mark of $a$ at the start and finish. These last $2$ marks agree. By Lemma~\ref{marklemma} we have a path from the new marked letter back to itself. Its return is on the list. Comparing the $2$ pairs gives the whole renamed word in the new stabilizer, even if the marked letter occurs in the middle. Relabeling by the original letters gives $h$ at $a$.
+
+Finally take $a,b$ distinct and a string $w$ of distinct fresh letters, with arbitrary signs. Write $B=bb^{-1}$ and impose the row
+\[
+ A\,w\,B\,w^*\,A\,w\,B\,w^*
+\]
+with each letter on one block throughout. Its reading and all its gap words are trivial, and $a,b$ cross. Their comparison gives $[w]$ from $a$ to $b$. Relabeling gives all comparisons, proving the last assertion.
+\end{proof}
+
+In the last construction the empty path gives $ABAB$. We will come back to this partition, which expresses the commutation of the entries of the magic matrix $p$.
+
+There is a second description of the first parameter which does not require testing a condition on an infinite group. It is convenient when constructing examples. Start with any collection $S$ of marked strings $(a,w)$, without any restriction. In the list of marks of $w$ include the $2$ marks at its ends, labeled $a$. For each letter $b$ form the differences
+\[
+ r^{-1}t
+\]
+of successive marked prefixes with this letter, reading from left to right. In particular the $2$ added prefixes are $1,[w]$. Use these differences and all their ordinary relabelings to generate the respective subgroups $H_b(S)$.
+
+\begin{prop}\label{freeH}
+The systems $H(S)$, for arbitrary $S$, are exactly the possible first parameters. Only the resulting subgroups are retained.
+\end{prop}
+\begin{proof}
+These are the stabilizers of the returns on $S$. Indeed the first trip gives all the indicated differences. The second follows the same edges backwards, so that the remaining differences are products of the first ones and their inverses. The full readings are trivial. Conversely the proof of Theorem~\ref{Hchoice} constructs every stable system in this way.
+\end{proof}
+
+For instance one string $(a,bc)$, with $a,b,c$ distinct, gives every product of $2$ positive letters in every stabilizer. These products generate the subgroup of words of even charge. Indeed each pair of signs can be handled by products and inverses, using $xy^{-1}=(xt)(yt)^{-1}$ and $x^{-1}y=(tx)^{-1}(ty)$. Both statements concern words in the free group, before any diagonal relation has been imposed.
+
+Now change $bc$ to $ac$. We obtain instead
+\[
+ H_a=\langle ax\mid x\in I\rangle .
+\]
+The letter in the first position is prescribed. In a product of the generators and their inverses every edge at even lower height has label $a$. This property survives free cancellation. In particular $b^2\notin H_a$ for $b\ne a$, although the possible charges are unchanged. Keeping the letter at a marked end makes a real difference.
+
+\section{Choosing the diagonal torus}\label{torus}
+
+There are $2$ extreme possibilities worth keeping in mind. We can have a free diagonal group even when the stabilizers are very large. On the other hand, a relation on the diagonal has to hold on the row sums, so it must act trivially on every projection, including the translates of the projections. This gives an upper bound on the subgroup of relations, once the stabilizers are chosen.
+
+For the rest of the paper fix a stable system and put
+\[
+ N(H)=\bigcap_{a\in I,\ g\in F} gH_ag^{-1}.
+\]
+This is the kernel of the action of $F$ on $\mathcal X_H$. In particular $N(H)$ is normal, and $M\subset N(H)$ for every solution. We first verify that the renamings give ordinary group endomorphisms where we need them.
+
+\begin{lem}\label{core}
+For any naming the map $L_1$ restricts to an endomorphism of $N(H)$.
+\end{lem}
+\begin{proof}
+For $n\in N(H)$ the walk starting at $n$ sees the same marks as the walk starting at $1$ with the same spelling. Thus
+\[
+ L_1(nv)=L_1(n)L_1(v).
+\]
+To prove that $L_1(n)$ belongs to $N(H)$ fix $a$ and any word $t$. Spell $n$ and choose a string $y$ with the signs of $t$, using distinct letters absent from $n$. We can use a new naming $\mu$ so that
+\[
+ L_1^\mu(y)=t,\qquad L_{[y]}^\mu(n)=L_1(n).
+\]
+Indeed prescribe the letters of $t$ on the first walk, then use the translated original naming on the second. The $2$ prescriptions use disjoint components. Choose a fresh $b$ and give $(b,H_b)$ the name $a$. By stability the renamed reading of $yny^*$ belongs to $H_a$, since the original one belongs to $N(H)$. The last walk retraces the marks of the first because $n$ acts trivially. We have proved $tL_1(n)t^{-1}\in H_a$ for all $a,t$.
+\end{proof}
+
+In particular we can take all the relations in $N(H)$ at once. There is also the possibility of using only some of them. We can now prove Theorem~\ref{introA} in the introduction, which we restate as follows.
+
+\begin{thm}\label{Mchoice}
+In the monomial interval the possible stabilizer systems $H$ are exactly those satisfying
+\[
+ L_1(H_a)\subset H_{\lambda(a,H_a)}
+\]
+for every naming $\lambda$ and every letter $a$. For each such $H$ the possible diagonal relations are exactly the normal subgroups $M$ of $F$ contained in
+\[
+ N(H)=\bigcap_{a\in I,\ g\in F}gH_ag^{-1}
+\]
+and invariant under every $L_1$. Every pair so obtained occurs with $E_{ab}=F$ for all $a,b$.
+\end{thm}
+\begin{proof}
+By translation of the naming the displayed condition at $1$ is precisely stability. Thus the assertion about $H$ follows from Theorem~\ref{Hchoice}. Necessity for $M$ was proved in the first part of the same theorem. For the converse start with the returns constructed there. Add as rows all paths $w$ with $[w]\in M$, using distinct names for distinct blocks. Their internal gaps pass. For the gap across the cut use the product of the internal comparisons together with the whole reading. More explicitly, if $r,t$ are the first and last marked prefixes at $b$, we have
+\[
+ t^{-1}[w]r=(t^{-1}[w]t)(t^{-1}r)\in H_b .
+\]
+This includes a singleton. We have imposed no extra stabilizers, since ordinary relabelings are among the namings and $M\subset N(H)$.
+
+Given $n\in M$, give the different marks of a spelling of $n$ different names. The new string is a path by Lemma~\ref{marklemma}, and its reading is in $M$ by invariance. Sending each new letter to its original letter gives back $n$. This proves that the new relations give exactly $M$. Add the rows in the last paragraph of the proof of Theorem~\ref{Hchoice} to obtain all comparisons if desired.
+\end{proof}
+
+As with the first choice, we can also use generators.
+
+\begin{cor}\label{freeM}
+Take any list of paths with readings in $N(H)$. The normal closure in $F$ of their readings and ordinary relabelings is a possible $M$, and all the possibilities are obtained in this way.
+\end{cor}
+\begin{proof}
+Impose the list after the returns. The preceding calculation across the cut applies with $N(H)$ in place of $M$. The computation of the triple then gives the indicated normal closure. The converse follows by taking the list in the proof of Theorem~\ref{Mchoice}.
+\end{proof}
+
+These are $2$ different ways of using the result. To construct examples we can take a few paths and generate a group. To recognize a given normal subgroup we have to know what happens on giving different names to different edges with the same original letter.
+
+Here is a small example. For $m\geq 1$ let $L_m$ be the kernel of the charge modulo $m$, putting $L_0=\ker c$ for the ordinary integer charge. Take
+\[
+ H_a=L_m\quad\text{for all }a.
+\]
+These subgroups are stable, since any renaming preserves signs. The marks are now simply the letters together with their lower heights modulo $m$, with integer heights at $m=0$. We have $N(H)=L_m$.
+
+At $m=2$ consider the normal closure of the relabelings of $a^2b^{-2}$. The indicated word belongs to $L_2$, but the first $a$ can be changed to $x$ while leaving the second alone. Indeed the heights are as follows.
+\[
+ \begin{array}{|c|r|r|r|r|}\hline
+ \text{step}&a&a&b^{-1}&b^{-1}\\ \hline
+ \text{lower height}&0&1&1&0\\
+ \text{new step}&x&a&b^{-1}&b^{-1}\\ \hline
+ \end{array}
+\]
+The new word has odd exponent sum at $x$, which is impossible in this normal closure. Thus the group one might have chosen by looking just at the diagonal is excluded.
+
+We record the numerical information obtained here. Recall that $c_b(w)$ is the exponent sum at $b$, and $\infty$ denotes the order corresponding to the zero subgroup of $\mathbb Z$.
+
+\begin{prop}\label{orders}
+With the first $2$ choices made, the classical version is $\mathbb Z_k H_N^s$, where
+\[
+ k\mathbb Z=c(M),\qquad s\mathbb Z=\langle c_b(w)\mid w\in M,\ b\in I\rangle .
+\]
+These orders are independent of all the remaining choices. On the marked diagonal group on $2$ generators they are the order of the first generator and the order of the ratio in the abelianization, respectively.
+\end{prop}
+\begin{proof}
+Taking inverses, products and conjugates preserves divisibility of the charges. Relabeling adds individual exponent sums. Thus the $2$ subgroups of $\mathbb Z$ are computed on the defining rows and their blocks, giving the first assertion by Proposition~\ref{classical}. All letters can be sent to the first one, giving its order. In the abelianization a single letter can be sent to the first generator and all others to the second. Dividing by the relation with all letters sent to the second gives the ratio to the indicated individual power. The classical diagonal matrices show that no smaller order is possible.
+\end{proof}
+
+In particular one can work with an assigned classical version. For a first choice $H$ take all paths reading in $N(H)$ whose total and individual charges are multiples of $k$ and $s$ respectively. Test whether the $2$ gcd's on this list are exactly $k,s$. This is necessary by Theorem~\ref{Mchoice}, and sufficient by Corollary~\ref{freeM}. We can then use any sublist with the same gcd's, retaining just the normal subgroup generated with relabelings.
+
+There is one more point about the order of our choices. Fixing $H$ first allows us to vary $M$ between $1$ and $N(H)$. For example take $H_a=F$ and use the whole freedom of normal subgroups invariant under ordinary relabelings. At the opposite extreme $H_a=1$ forces $M=1$, and the entire remaining problem concerns crossings.
+
+\section{Compulsory crossings}\label{compulsory}
+
+Fix $H,M$ as in Sections~\ref{stabilizers} and \ref{torus}. We have constructed a solution in which all the projections under consideration commute. Let us try to go in the other direction and have as few commutations as possible. Why should there be a least solution for the comparisons? $2$ sets of rows giving the same subgroups could well use different crossings.
+
+The problem occurs already with a single return. In the notation of Section~\ref{stabilizers} consider
+\[
+ A\,x\,A\,x^{-1},\qquad A\,x\,A\,y^{-1}.
+\]
+In the first picture $a,x$ cross. In the second picture we have lost the crossing. We have kept the same comparison between the $2$ marked pairs, at the price of asking for $xy^{-1}\in M$.
+
+\begin{center}
+\begin{tikzpicture}[x=.8cm,y=.75cm]
+\foreach \k in {0,8}{
+\begin{scope}[shift={(\k,0)}]
+\foreach \j in {0,1,3,4}{\fill[magenta] (\j,0) circle(2.2pt);\draw[magenta,thick] (\j,0)--(\j,1.15);}
+\draw[magenta,thick] (0,1.15)--(4,1.15);
+\foreach \j/\s in {0/a,1/a^{-1},2/x,3/a,4/a^{-1}}{\node[below] at (\j,-.05) {$\s$};}
+\fill[blue] (2,0) circle(2.2pt);\fill[blue] (5,0) circle(2.2pt);
+\end{scope}}
+\draw[blue,thick] (2,0)--(2,1.8)--(5,1.8)--(5,0);
+\node[below] at (5,-.05) {$x^{-1}$};
+\node[below] at (13,-.05) {$y^{-1}$};
+\end{tikzpicture}
+\end{center}
+
+We must first be sure we have found the right outward trip. For this we use the lifting argument of \cite{cyclic,normal}. We give the details for an arbitrary system of stabilizers, since the path can now use the marked letter.
+
+\begin{defn}\label{liftdef}
+A lift of a spelling is a partition of the indicated signed positions with a letter assigned to each block, giving the spelling. Thus we can split each letter into several blocks. In a lift of $T_a(w)$ we require the $4$ positions in the $2$ displayed pairs $A$ to stay on one block.
+\end{defn}
+
+An ordinary relabeling of a lift changes the assigned letters and leaves the partition itself unchanged. When we give different names to different blocks we may see a relation on many more letters than we started with.
+
+\begin{lem}\label{lifts}
+In the category of any solution we have the following lifts.
+\begin{enumerate}
+\item Every spelling $w$ with $[w]\in M$ has a lift.
+\item Every return $T_a(w)$ with $[w]\in H_a$ has a lift keeping the marked block.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+We can freely reduce a spelling by capping consecutive inverse letters. If they belong to different blocks these have the same assigned letter and can be joined in the cap. Conversely we can insert a new pair with any required letter. Reduction to the common reduced word and insertion therefore take care of any change of spelling. In a return do this on the $2$ trips, without touching the displayed pairs.
+
+For the first assertion take the defining rows. Products use juxtaposition, inverses use reflection with change of signs, and conjugation uses enclosing pairs with the required labels. This gives all of $M$ by the computation of Section~\ref{parameters}.
+
+For a gap $a^e X a^f$ between $2$ distinct visits, double the closed interval. Join the copies of the end block at a seam if necessary, using the alternating $4$-block. Up to rotation we have a lift of
+\[
+ a^{-e}a^e\,X\,a^f a^{-f}\,X^* .
+\]
+At either seam the pair $a^{-1}a$ can be expanded on the same block to $a^{-1} A a$ by the alternating $4$-block. Starting at the first displayed $A$ now gives the return with path
+\[
+ a^{\delta(-e)}X a^{-\delta(f)}.
+\]
+This explains the choice of the lower end in the gap word. The cyclic gap at a singleton gives a conjugate of the full reading and needs no doubling.
+
+For a word in $M$, insert lifts of the word and its inverse in the $2$ gaps between the pairs of a single alternating $4$-block. This gives the required return. To invert a return exchange the pairs. To multiply returns with paths $v,w$, replace the second pair of the first by the part $wAw^*$ of the second. This is composition after rotating the first pair of the second return upstairs. In letters we have
+\[
+ A\,v\,\underbrace{A}_{\text{replace}}\,v^*
+ \quad\to\quad A\,v\,w\,A\,w^*\,v^* .
+\]
+The end block remains connected. Ordinary relabelings are allowed throughout, proving the result on the whole subgroup $H_a$.
+\end{proof}
+
+There is an important distinction here between a path having all its letters on separate blocks and a path with prescribed repetitions. We want a spelling on which no further splitting is possible subject to just one subgroup condition.
+
+\begin{defn}\label{rigid}
+A spelling in $M$ is rigid if no proper refinement of the partition of its positions by letters still reads in $M$, using distinct names on the new blocks. For $[w]\in H_a$ use the same definition with a distinguished occurrence of $a$ added outside the spelling. This occurrence keeps the name $a$, contributes nothing to the reading, and may be separated from any of the occurrences in $w$.
+\end{defn}
+
+Thus in the marked case we test membership in the same $H_a$ throughout. Fresh names are interchangeable by permutations fixing $a$. We do not cancel letters in making the test. Each spelling in the subgroup is an ordinary relabeling of a rigid one, by taking a finest possible refinement. The finite set of positions makes this argument independent of any chain condition on the group.
+
+\begin{prop}\label{rigidprop}
+Every rigid spelling in $M$ belongs to the category of every solution. Every rigid spelling $w$ at $H_a$ is a path from $a$ back to $a$. In a lift of its return both trips have exactly the prescribed blocks internally, including the prescribed connections to the marked block.
+\end{prop}
+\begin{proof}
+In the first part take a lift and give different names to different blocks. Its full reading is in $M$, so rigidity precludes any splitting.
+
+In the second part take a marked lift, giving distinct names to distinct blocks and retaining $a$ at the mark. On either trip the reading from pair to pair belongs to $H_a$, since the marked prefixes there agree modulo $H_a$. For the reverse trip we can take the inverse. Each trip with the added mark is a refinement in Definition~\ref{rigid}, hence has the original blocks. The internal prefix comparisons, including those with the mark, now give the path assertion. Existence of a solution for the given $H,M$ was proved in Theorem~\ref{Mchoice}.
+\end{proof}
+
+What remains undecided is quite precise. With $w$ rigid at $H_a$, each letter other than $a$ either stays the same on the $2$ trips, or has one name on the first and a new name on the second. Use a distinct fresh name $b'$ for each letter $b$ that we separate. For a set $S$ of letters of $w$ other than $a$ denote this replacement by $\theta_S$, and write
+\[
+ T_a(w,S)=A\,w\,A\,\theta_S(w)^* .
+\]
+Call $S$ permissible when the full reading and all gaps pass the tests of $M,H$. We have an initial possibility $S=\emptyset$ by Proposition~\ref{tpath}.
+
+For each letter $b$ of the path choose one of its marked prefixes $r_b$. For $a$ we can use $r_a=1$ whether or not $a$ occurs. The next calculation is the main point of the construction.
+
+\begin{lem}\label{split}
+The conditions for $S$ to be permissible are
+\[
+ [w]\theta_S([w])^{-1}\in M,\qquad
+ r_b^{-1}\theta_S(r_b)\in H_b\quad(b\notin S),
+\]
+with $b$ ranging over the letters and the mark in the second condition. The union of any collection of permissible sets is permissible.
+\end{lem}
+\begin{proof}
+The first condition says that the whole row closes modulo $M$. Read the second trip backwards from the starting point of the first. Its marked prefixes in this reading are $\theta_S(r_b)$. In the actual forward reading of the row they are multiplied on the left by the full reading, which acts trivially on every component of $\mathcal X_H$. The internal tests hold on each trip by ordinary relabeling. A comparison between trips is needed exactly for a letter kept in common, and one comparison then suffices. This gives the formula.
+
+Let $S,T$ be permissible. For the full reading we have the equalities modulo $M$
+\[
+ [w]=\theta_S([w])=\theta_S\theta_T([w])=\theta_{S\cup T}([w]).
+\]
+For the middle equality apply the ordinary relabeling $\theta_S$ to the equality for $T$, fixing all the primed letters. For $b\notin S\cup T$ the same argument works in $F/H_b$, because $\theta_S$ fixes $b$ and preserves $H_b$. We have
+\[
+ r_bH_b=\theta_S(r_b)H_b=\theta_S\theta_T(r_b)H_b .
+\]
+Only finitely many letters occur, which proves the assertion for arbitrary unions.
+\end{proof}
+
+In particular we have a largest permissible set $S_*(a,w)$. One can find it without trying all subsets. Start by keeping the mark and every letter whose replacement alone changes the full reading modulo $M$. For each kept $b$ also keep every letter whose replacement changes $r_bH_b$. Repeat until there is no change.
+
+\begin{prop}\label{algorithm}
+The letters left over by this procedure are precisely $S_*(a,w)$.
+\end{prop}
+\begin{proof}
+Any equality for simultaneous replacement implies the one for replacement of a single letter, by sending the other primed letters back. Thus no permissible set contains a letter kept by the procedure. Conversely, for the remaining letters the individual equalities hold for the full reading and all the kept prefixes. They combine by the same substitutions as in Lemma~\ref{split}.
+\end{proof}
+
+For example take $H_b=1$ for every $b$, and the rigid path $w=xyy^{-1}x^{-1}$ at a fresh mark. We have $M=1$. The full reading is trivial under any replacement of whole letters. We can separate $y$ alone, or $x,y$ together, but we cannot separate $x$ alone. Indeed the prefix at the retained $y$ would change from $x$ to $x'$. The family of permissible sets need not be closed under taking subsets. It is the union assertion that we need.
+
+For a collection $R$ of rows write $E_H(R)$ for the system obtained from their crossing comparisons by taking double cosets with the \emph{fixed} $H$, ordinary relabelings, inverses with reversed ends, and including $H_a$ at equal ends. Thus in forming this system we do not recompute the stabilizers from $R$.
+
+We can now prove Theorem~\ref{introB} in the introduction, which takes the following form.
+
+\begin{thm}\label{minimum}
+For fixed admissible $H,M$ let $R$ consist of all rigid spellings in $M$ and the rows
+\[
+ T_a(w,S_*(a,w))
+\]
+for all rigid marked spellings at the $H_a$. These rows inside $K_N^{++}$ define the largest easy family with parameters $H,M$. The least system of comparisons is $E^0=E_H(R)$.
+\end{thm}
+\begin{proof}
+Take any solution. The rigid spellings in $M$ are present. For each rigid marked spelling lift its return. By Proposition~\ref{rigidprop} the lifted partition has the form $T_a(w,S)$ up to changes of names, with $S$ permissible. Thus $S\subset S_*$. We claim that the row for $S_*$ is present too.
+
+Its full reading and gaps pass by Lemma~\ref{split}. Take any crossing in it. The $2$ blocks come from different blocks of the lift, since the $2$ parts of a newly split block lie on separate trips and cannot cross. Their parent blocks therefore cross. Moreover we can find a visit to each of the $2$ new blocks on the same trip, including its boundary pairs. Indeed, blocks confined to opposite trips cannot interlace, and a block present on both trips can be met on either one.
+
+Choose the comparison on that trip, in its linear order. On this whole interval the change from the lift to the new row is an ordinary relabeling. Consequently the comparison passes, by the freedom to choose the visits in the crossing test. This proves the claim without requiring that the category be closed under splitting blocks.
+
+All rows in $R$ are therefore compulsory. The rigid spellings give all of $M$ by maximal refinement followed by relabeling. Comparing the $2$ marked pairs along the first trip gives $[w]\in H_a$ for each rigid marked spelling. These likewise give all the stabilizers. The computation of the triple now gives exactly $E_H(R)$, proving the theorem.
+\end{proof}
+
+For example, take $H_a=F$ for all $a$, and $M=1$. The word $x$ for $x\ne a$ is rigid at $H_a$ and cannot be separated. The first picture of this section is compulsory. The crossing gives the identity comparison between different letters, and multiplication by the stabilizers gives all other comparisons, since the double cosets are all of $F$.
+
+If we take instead $M=\ker c$ with the same $H$, all the letters can be separated on every rigid marked spelling. The rigid spellings in $M$ have all positions separate. Hence the least system has no comparisons between different letters. In these $2$ examples the choice of $H$ is identical, and the change in $M$ takes us from compulsory commutation to complete freedom concerning the commutation of the entries of $p$.
+
+\section{Optional crossings}\label{optional}
+
+We now have a starting point. The subgroups are settled and the relations of Theorem~\ref{minimum} are in force. Suppose that we want to add the comparison
+\[
+ [p_{i_a j},v_g p_{i_b l} v_g^*]=0 .
+\]
+Can we simply take the word $g$ and impose this relation? The difficulty is that we want our quantum group to be easy. A partition giving the comparison can bring along several others. We will keep track of these extra comparisons, allowing a finite number of them to be chosen together.
+
+We use the diamonds of \cite{full}. There is a simplification in our situation. We can decide which diamonds are available once and for all, before making \emph{any} choice concerning the optional crossings.
+
+\begin{defn}\label{diamond}
+Take $a\ne b$, signs $s,t$ and a freely reduced string $w$ avoiding $a,b$, possibly empty. Put $A_s=a^s a^{-s}$ and $B_t=b^t b^{-t}$. A diamond is a row of the form
+\[
+ A_s\,w_0\,B_t\,w_1^*\,A_s\,w_2\,B_t\,w_3^*
+\]
+where the $w_j$ are copies of $w$. For each letter independently identify its names in the $4$ copies according to one of the patterns
+\[
+ 0|1|2|3,\qquad 03|12,\qquad 01|23,\qquad 0123 .
+\]
+Different original letters stay separate. Keep the diamond if its reading belongs to $M$ and all its gaps pass the tests of $H$.
+\end{defn}
+
+Here and below the $2$ pairs $A_s$ belong to the same block, and likewise for $B_t$. The comparison between these blocks, in the direction of the first trip, is that of $a^{\delta(s)}[w_0]b^{-\delta(t)}$. For the starting pair we use its second leg, for the arrival pair its first leg. In particular a negative seam at the start contributes $a$.
+
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=.9cm,>=Stealth]
+\foreach \x/\y/\s in {0/1/a,2/2.5/b,4/1/a,2/-.5/b}{
+\fill[magenta!8] (\x,\y) circle(.29cm);
+\node at (\x,\y) {$\s$};}
+\draw[->,thick,magenta] (.2,1.15)--(1.8,2.35) node[midway,above left] {$w_0$};
+\draw[->,thick,brown] (2.2,2.35)--(3.8,1.15) node[midway,above right] {$w_1^*$};
+\draw[->,thick,magenta] (3.8,.85)--(2.2,-.35) node[midway,below right] {$w_2$};
+\draw[->,thick,brown] (1.8,-.35)--(.2,.85) node[midway,below left] {$w_3^*$};
+\draw[blue,dashed,thick] (.2,1)--(3.8,1) (2,2.15)--(2,-.15);
+\end{tikzpicture}
+\end{center}
+
+To see the $4$ choices, just take a letter $x$ occurring once on the path. On forgetting all the other interior letters, the names in cyclic order are as follows. We omit the signs.
+\[
+ \begin{array}{|c|c|c|}\hline
+ \text{pattern}&\text{row with pairs abbreviated}&
+ \text{ends crossed by the copies of }x\\ \hline
+ 0|1|2|3&A\,x\,B\,y\,A\,z\,B\,t&\text{neither}\\
+ 03|12&A\,x\,B\,y\,A\,y\,B\,x&a\\
+ 01|23&A\,x\,B\,x\,A\,y\,B\,y&b\\
+ 0123&A\,x\,B\,x\,A\,x\,B\,x&a,b\\ \hline
+ \end{array}
+\]
+This table just describes a picture. Whether the indicated pattern can be used depends on the first $2$ parameters. For example, with $M=1$ and a path of one positive step, the first pattern already fails the full reading.
+
+The following fact explains why diamonds suffice even in the presence of singletons and blocks of arbitrary charge.
+
+\begin{lem}\label{extract}
+For any crossing of a row in the category, there is a diamond in the category giving the same comparison between its ends, up to ordinary relabeling and multiplication by stabilizers.
+\end{lem}
+\begin{proof}
+Choose a gap at $a$ with $b$ through and read to the first $b$ inside the gap. After rotation the row has the form
+\[
+ a^e\,X\,b^f\,Y\,a^h\,Z
+\]
+where $Z$ contains a $b$, and $X$ contains neither end letter. Double the interval ending at the displayed $a^h$ and starting at $a^e$. If necessary join the copies of $a$ across a seam. The displayed $b$ goes through. The row now reads
+\[
+ A_{-e}\,X_0\,b^f\,Y_0\,A_h\,Y_3^*\,b^{-f}\,X_3^* .
+\]
+The subscripts allow for the different names introduced by doubling. Next take the interval $b^{-f}X_3^* A_{-e}X_0 b^f$ across the cut and double it. Join the copies of $b$ at a seam if necessary. The other pair $A_h$ makes $a$ through. We obtain
+\[
+ A_{-e}\,X_0\,B_f\,X_1^*\,A_{-e}\,X_2\,B_f\,X_3^* .
+\]
+A letter of $X$ is shared across the first doubling precisely when it meets $Z$. In the second doubling the copies are shared with their mirrors precisely when the original letter meets $Y$. Thus we obtain the following table.
+\[
+ \begin{array}{|c|c|c|}\hline
+     &\text{misses }Z&\text{meets }Z\\ \hline
+ \text{misses }Y&0|1|2|3&03|12\\
+ \text{meets }Y&01|23&0123\\ \hline
+ \end{array}
+\]
+The first arc is still there. We can freely reduce $X$ on every trip by capping consecutive inverse legs of the same block. This preserves the comparison and the patterns on the surviving letters. The freedom to use any arc and to relabel gives the result.
+\end{proof}
+
+We come to the last parameter. We compare systems componentwise, with fixed $H,M$ throughout. For a finite list $D$ of kept diamonds put
+\[
+ B(D)= E^0\cup E_H(D).
+\]
+We allow the empty list, giving $E^0$. Identify equal systems, regardless of the lists used. This is a countable partially ordered set, with a least element and the operation
+\[
+ B(D)\vee B(D')=B(D\cup D')=B(D)\cup B(D').
+\]
+Such an ordered set is called a join semilattice. We denote ours by $\mathcal L(H,M)$.
+
+\begin{defn}\label{ideal}
+An ideal in $\mathcal L(H,M)$ is a set containing $E^0$, closed under passage to smaller elements and under finite joins. We allow the whole semilattice.
+\end{defn}
+
+For instance the elements below a given $B(D)$ form an ideal. Such an ideal is called principal. Allowing all ideals amounts to allowing infinitely many optional comparisons, with a rule for deciding when $2$ choices are the same.
+
+\begin{thm}\label{idealtheorem}
+For fixed $H,M$ the easy families are in order reversing bijection with the ideals $J$ of $\mathcal L(H,M)$. The system of comparisons and the inverse correspondence are
+\[
+ E(J)=\bigcup_{B\in J} B,\qquad
+ J(E)=\{B\in\mathcal L(H,M)\mid B\subset E\}.
+\]
+In particular every ideal is allowed.
+\end{thm}
+\begin{proof}
+Start with the rows of Theorem~\ref{minimum}. For each member of $J$ add a finite list giving it. All these diamonds pass the tests of the first $2$ parameters. Thus those parameters remain unchanged. The computation of Section~\ref{parameters} gives precisely the displayed union for the third one. No operation involving a pair of different crossing relations is needed in this computation.
+
+Conversely, for a solution $E$ the displayed $J(E)$ is an ideal. Every crossing in a defining row is obtained from a diamond in the category by Lemma~\ref{extract}. All comparisons of that diamond belong to $E$, so its system with $E^0$ belongs to $J(E)$. This gives back $E$, including the relabelings, reversed comparisons and double cosets.
+
+It remains to check that no ideal grew in the first construction. Let $B(D)$ be contained in $E(J)$. For every crossing of every diamond in $D$ choose one arc, using the original distinct block names. There are finitely many of these comparisons. Each belongs to a member of $J$. Taking their join, or $E^0$ for an empty list of comparisons, gives one member of $J$ containing them all. It contains $B(D)$ by the closure rules for comparisons. Hence $B(D)\in J$. The order statement follows from the presentations.
+\end{proof}
+
+This gives a first answer to the classification problem. In \cite{cyclic,normal} the comparison between the ends by itself detects the entire system of a suitable diamond. In Theorem~\ref{idealtheorem} we have allowed ourselves to test several comparisons together. We will see that we can get back to a test on a single comparison.
+
+Let us spell out how much information is needed to compare $2$ finite lists. From each crossing take one triple $(a,g,b)$ on its original alphabet. To test its presence in $B(D')$ first test $E^0$, and otherwise try the finitely many triples $(x,h,y)$ of $D'$ and their inverses. The condition is
+\[
+ \theta(x)=a,\qquad\theta(y)=b,\qquad
+ g\in H_a\theta(h)H_b
+\]
+for a relabeling $\theta$. It suffices to use as targets the letters of $g$ and $a,b$, since we can retract any others onto them. In particular the order is defined entirely by group tests and the compulsory system. We make no general decidability assumption about these groups.
+
+Enumerating an ideal and taking successive finite joins shows that every solution is an increasing union of systems $B(D)$. The latter are precisely the compact elements for this ordering. Indeed containment of $B(D)$ in a directed union implies containment in one member, by the finite argument just given. Conversely apply this property to the increasing union.
+
+There is an interesting distinction concerning intersections. The union of any collection of solutions with the same $H,M$ is again a solution if the collection has at least one member. We can just put the defining lists together. For an intersection we can always take the intersection of the ideals. On comparisons this keeps exactly the union of the finite systems lying in every member, with the compulsory system understood.
+
+Could we lose a comparison in this way? Imagine that we can have $c$ together with $d$ or together with $e$, but never $c$ alone. The $2$ ideals can be intersected, and yet the common comparison $c$ could disappear. We will rule out this possibility. We need first the following lift, with positive seams. Distinct blocks can be assigned the same letter, but the $2$ marked blocks are retained, separate from one another.
+
+\begin{lem}\label{dlift}
+If $a\ne b$ and $[w]\in E_{ab}$, the spelling $D_{ab}(w)=AwBw^*AwBw^*$ has a lift in the category retaining the marks.
+\end{lem}
+\begin{proof}
+For the comparison extracted in Lemma~\ref{extract} expand each negative seam to $a^{-1}Aa$ or $b^{-1}Bb$ as in Lemma~\ref{lifts}. We get the required lift on the corrected arc word. To multiply this word by $h\in H_a$ on the left and $g\in H_b$ on the right, replace the $2$ pairs $A$ by $h^*Ah$ and the $2$ pairs $B$ by $gBg^*$, using separate marked returns from Lemma~\ref{lifts}. After rotation the new trip reads $hwg$. These are compositions at the pairs, so the marks survive. Exchanging the ends, relabeling and changing spellings by free reductions and insertions now suffice by Proposition~\ref{compute}.
+\end{proof}
+
+We also need to know how comparisons behave under the renamings of Section~\ref{stabilizers}. This allows us to deal with comparisons whose ends have been identified by a relabeling.
+
+\begin{lem}\label{renameE}
+For a solution, $v\in E_{ab}$ implies
+\[
+ L_g(v)\in E_{\lambda(a,gH_a),\,\lambda(b,gvH_b)}
+\]
+for every naming and every starting point $g$.
+\end{lem}
+\begin{proof}
+For a crossing arc read the row from a starting point chosen to place the first marked prefix at $g$. All occurrences of each block have the same mark, so the new arc is simply an ordinary relabeling of the old one. This remains true when the original row already has letters identified by a relabeling, keeping the original blocks. The reversed comparison follows by reading the arc backwards. For a product $hvt$ with $h\in H_a,t\in H_b$ use
+\[
+ L_g(hvt)=L_g(h)L_{gh}(v)L_{ghv}(t).
+\]
+The outside factors belong to the stabilizers of the new ends, by stability and the equalities $ghH_a=gH_a$, $ghvtH_b=ghvH_b$. For the comparisons in $H_a$ at equal ends stability alone suffices. Apply Proposition~\ref{compute}.
+\end{proof}
+
+There is a useful consequence. Start with a comparison $v\in E_{ab}$ outside the automatic case $a=b,\ v\in H_a$. Travel from $1$ to $v$ and name all distinct marks distinctly, including $(a,H_a)$ and $(b,vH_b)$. These last $2$ marks are different. We obtain a path $w$ with marked ends $x,y$. The original comparison holds if and only if $[w]\in E_{xy}$, by the lemma and ordinary relabeling back. The construction uses only $H$ and the original comparison.
+
+We can even suppose that the open part of the arc misses the $2$ end letters. Indeed consider $xx^{-1}\,w\,yy^{-1}$ and take consecutive visits in the list of $x,y$ with the first at $x$ and the second at $y$. Between them is a string $X$ on other letters. The arc $x^e X y^f$ gives the same double coset as $[w]$, by Lemma~\ref{marklemma} including the endpoint marks. In particular this single smaller test works simultaneously in every solution with the prescribed stabilizers.
+
+We come to the main point about the last parameter. We will first separate as many letters as possible across one turn of a diamond. We will then do the same at the other turn, keeping the first choice. If this leaves us with an unwanted crossing, we will have to explain why it was forced all along.
+
+\begin{thm}\label{intersection}
+Fix $H,M$ as in Theorem~\ref{Mchoice}. For any collection of easy families with these parameters, the componentwise intersection of their comparison systems is realized by an easy family with the same parameters.
+\end{thm}
+\begin{proof}
+For the empty intersection take all comparisons, as in Theorem~\ref{Mchoice}. Otherwise write $\mathcal E$ for the collection of systems under consideration. It suffices to realize each common comparison by a row present in every category, allowing relabeling back. Indeed we can put all these rows together with the compulsory rows of Theorem~\ref{minimum}. The first $2$ parameters are unchanged and Proposition~\ref{compute} then gives exactly the desired comparisons.
+
+\emph{The outward trip.} Take a common comparison outside the automatic case. By Lemma~\ref{renameE} and the observation following it we can start with
+\[
+ [w]\in E_{ab},\qquad a\ne b,
+\]
+from which the original comparison follows by relabeling. We use strings also for their readings in $F$.
+
+Refine the letters of $w$ as far as possible subject to membership in \emph{every} $E_{ab}$ in $\mathcal E$. Include a distinguished occurrence of $a$ before the string and of $b$ after it, with no contribution to the word. They keep their names. We can split off occurrences of either letter in the interior. This choice is possible by finiteness of the positions, even for an infinite collection. Keep the notation $w$.
+
+For a visit to $z$ let $r_z$ be the prefix up to the lower end of the step, including the step for a minus and excluding it for a plus. At the distinguished visits use $r_a=1$, $r_b=w$. Put
+\[
+ s_z=w^{-1}r_z .
+\]
+Thus $r_z$ measures the visit from the start, and $s_z$ from the finish. The cosets $r_zH_z$ and $s_zH_z$ are independent of the visit. Indeed a failure would let us refine again by naming the marks distinctly in Lemma~\ref{renameE}. This also applies to the distinguished visits. We use actual prefixes when writing strings.
+
+Call a letter other than $a,b$ active if changing all its occurrences to a fresh name changes $w$ modulo $M$. The other interior letters different from $a,b$ will be called inactive. Let $V$ consist of the active letters and the $2$ ends. We will use the following observations.
+\begin{enumerate}
+\item Give a fresh name to some but not all visits to one letter, counting distinguished visits but never changing them. Then $w$ changes modulo $M$. Otherwise we still have the comparison in every system, since $M$ is normal and contained in both stabilizers. This contradicts maximal refinement.
+\item In particular for an active letter changing any number of visits, from one to all, changes the reading modulo $M$. For an end letter the same holds for any such change on interior visits.
+\end{enumerate}
+
+\emph{Inactive letters.} Changing inactive letters to fresh names leaves $w$ unchanged modulo $M$ and leaves $r_z H_z,s_z H_z$ unchanged for every $z\in V$. Thus we can give an inactive letter $4$ different names in our picture.
+
+Change one such letter, obtaining $w'$. Lift $w(w')^*$ by Lemma~\ref{lifts}, where the star reverses a string and changes the signs. For every active $z$ a block assigned $z$ must meet both trips. Otherwise we could change all its first-trip occurrences alone, using ordinary relabeling of blocks in the lift. The full reading would remain in $M$, contradicting activity.
+
+At a shared block the prefixes from the start on the $2$ outward spellings agree modulo $H_z$. Indeed in reading the second spelling backwards the correction on the left is the full reading, in $M$. Relabeling back gives $r_zH_z=r'_zH_z$. For the distinguished visits the assertion follows from $w=w'$ modulo $M$. The assertion for $s_z$ follows as well.
+
+Single changes combine by substitution. For example, apply the first change to the equality for the second, fixing the fresh names. This argument works in $F/M$ and in $F/H_z$ when $z$ stays fixed, by ordinary relabeling.
+
+\emph{The $2$ separations.} Write $A=aa^{-1}$ and $B=bb^{-1}$. Each end keeps one block throughout, including any visits to that end in $w$. We make a row
+\[
+ A W_0 B W_1^* A W_2 B W_3^* .
+\]
+All $4$ strings are written from $A$ to $B$ before taking the stars. A change across $B$ will be chosen first. A change across $A$ will be chosen afterwards, keeping the first choice.
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=.85cm,>=stealth]
+\foreach \x/\y/\s in {0/1/a,2/2.5/b,4/1/a,2/-.5/b}{
+\fill[magenta!8] (\x,\y) circle(.28cm);
+\node at (\x,\y) {$\s$};}
+\draw[->,thick,magenta] (.2,1.15)--(1.8,2.35) node[midway,above left] {$w$};
+\draw[->,thick,blue] (2.2,2.35)--(3.8,1.15) node[midway,above right] {$\alpha(w)^*$};
+\draw[->,thick,magenta] (3.8,.85)--(2.2,-.35) node[midway,below right] {$\alpha\beta(w)$};
+\draw[->,thick,blue] (1.8,-.35)--(.2,.85) node[midway,below left] {$\beta(w)^*$};
+\draw[dashed,brown] (.2,1)--(3.8,1);
+\draw[dashed,brown] (2,-.15)--(2,2.15);
+\end{tikzpicture}
+\end{center}
+
+Take the largest set $P$ of active letters which can be renamed, by a substitution $\alpha$ to distinct fresh names, with
+\[
+ \alpha(s_z)H_z=s_z H_z\qquad(z\in V-P).
+\]
+In particular, at $a$ this gives
+\[
+ d=w\alpha(w)^{-1}\in H_a .
+\]
+Take the largest set $Q$ of active letters outside $P$ which can be renamed by $\beta$, using new names again, with
+\[
+ \beta(r_z)H_z=r_zH_z\qquad(z\in V-Q),
+ \qquad \beta(d)=d\pmod M .
+\]
+In particular $w^{-1}\beta(w)\in H_b$. Both largest sets exist. For a union we need the coset equalities only at letters outside the union, so the substitutions combine as in the argument for inactive letters. The same argument applies to the fixed word $d$, keeping all the new names of $\alpha$ fixed. The conditions can also be used one changed letter at a time by sending the other new names back.
+
+Use the indicated $4$ spellings in the picture, with a further change giving every inactive letter a separate name on each trip. All visits to a given letter on one trip stay together. The $4$ patterns are therefore
+\[
+\begin{array}{|c|c|c|c|}\hline
+ \text{letter}&\text{trips joined}&\text{shared across }B&\text{shared across }A\\ \hline
+ z\in P&03|12&\text{no}&\text{yes}\\
+ z\in Q&01|23&\text{yes}&\text{no}\\
+ z\in V-(P\cup Q)&0123&\text{yes}&\text{yes}\\
+ z\notin V&0|1|2|3&\text{no}&\text{no}\\ \hline
+\end{array}
+\]
+
+Ignoring the inactive changes, which is allowed by the observation on inactive letters and relabeling, the full word is
+\[
+ w\alpha(w)^{-1}\alpha\beta(w)\beta(w)^{-1}
+ =d\beta(d)^{-1}\in M .
+\]
+The internal visits agree on each trip by the path property. At a turn at $B$ use the prefixes $s_z$ measured from that turn. For the first turn the needed equalities are those for $\alpha$, and for the other turn they are their images under $\beta$, with the corresponding change of the name of the stabilizer. At $A$ use $r_z$ with $\beta$ and its image under $\alpha$. Across the cut the full reading acts trivially. These checks connect all visits on each block, including the end blocks. On trip $0$ the comparison between the ends reads $W_0$, which gives $w$ on sending the names back.
+
+\emph{The first lift.} Fix $E\in\mathcal E$. To check the crossings in $E$ we will use $2$ lifts. In both lifts different blocks can have the same assigned letter.
+
+Lift $AwBw^*AwBw^*$ keeping the ends by Lemma~\ref{dlift}, numbering trips as before. Let $P'$ consist of the active letters having no block shared between trips $0,1$. Let $R$ consist of those having no block shared between trips $0,3$. The displayed end blocks are always shared.
+
+We have $P'\subset P$. For every $z\in V-R$ the coset $r_z H_z$ is unchanged on renaming the letters of $R$.
+
+Rename all blocks on trip $0$ assigned letters of $P'$, one fresh name per letter. Trip $1$ is unchanged. For each active letter outside $P'$ take a shared block, and at the ends take the displayed marks. Comparing from the turn at $B$ gives exactly the required equality of $s_z H_z$ for the new spelling and the old one. We can use any visit on either trip since the new spelling is an ordinary relabeling of $w$. Thus $P'$ qualifies in the definition of $P$.
+
+Repeat with trips $0,3$, measuring from $A$. The full reading of the relabeled lift is in $M$, so that the cut causes no change to the cosets. This proves the assertion for $R$. The difficulty is that we cannot conclude that $R\subset Q$. We chose $Q$ after having enlarged $P'$ to $P$, and we have to preserve $d$ modulo $M$ as well.
+
+\emph{The second lift.} For $h\in H_u$ lift the marked return
+\[
+ U h U h^*,\qquad U=uu^{-1},
+\]
+by Lemma~\ref{lifts}, with any specified spelling of $h$. Say a letter goes through if some block assigned that letter meets both trips. For a letter different from $u$ the following facts will be useful.
+\begin{enumerate}
+\item If changing the letter in $h$ changes its reading modulo $M$, it goes through. Indeed in the absence of a through block we can change it on the first trip alone, keeping the full reading in $M$.
+\item A through block crosses the marked block $u$. Its comparison is given by the marked prefix in $h$ at a visit to that block.
+\item If a letter does not go through, changing it on the first trip alone preserves the prefix coset at any through block of another letter. In fact the visit on the second trip stays fixed, and we compare from the initial cut using the full reading in $M$ as in the argument for inactive letters.
+\end{enumerate}
+
+In particular suppose that between $2$ visits to $u$ on a trip we find some visits to $v\ne u$. Use the difference of the marked prefixes as $h$, spelled along this interval. If changing those visits to $v$ changes $h$ modulo $M$, we have the comparison between $u,v$ in every solution. Indeed $v$ goes through in the return and every possible such visit gives the required comparison by the path property. This also works for distinguished end visits. The signs at the ends introduce only corrections in $u$. The same argument applies to a cyclic gap of any row passing the full and gap tests, since we can cut at its first visit.
+
+\emph{The comparison between separated letters.} Write $u<v$ if every visit to $u$ precedes every visit to $v$ on the outward trip, counting the distinguished ends. In particular $u$ can be $a$ and $v$ can be $b$. We claim that
+\[
+ r_u^{-1}r_v\in E_{uv}
+\]
+whenever $u,v\in V$ satisfy $u<v$, $u\notin P$ and $v\notin Q$.
+
+Since $P'\subset P$, a block at $u$ meets both trips $0,1$ of the first lift, counting the marked ends. If a block at $v$ is shared across $A$ between trips $0,3$, we are done. Indeed we see $u,v$ in this order on trip $0$, then $u$ on trip $1$ and $v$ on trip $3$. If $u=a$, use the $2$ displayed pairs $A$ with the visits to $v$ on trips $0,3$. If $v=b$, use the $2$ pairs $B$ with the visits to $u$ on trips $0,1$. For $u=a,v=b$ the end blocks themselves cross. The comparison on trip $0$ is the one claimed.
+
+Suppose then that $v\in R$. We know $v\notin Q$. We need to explain why it could not be separated across $A$ in our construction, although it was separated in the first lift. Since $u\notin P$ we have a word in its stabilizer
+\[
+ h=s_u^{-1}\alpha(s_u)=r_u^{-1}d\alpha(r_u)
+   =r_u^{-1}w\alpha(w)^{-1}\alpha(r_u)\in H_u .
+\]
+Use the second lift, on exactly this last spelling, without cancellations. A letter $y\in V$ with $u<y$ is absent from both outside prefixes, including their renamed versions. We discuss the original name $y$, keeping the fresh names of $\alpha$ distinct.
+\begin{enumerate}
+\item If $y\in P$ and $u<y$, then $y$ goes through in the second lift. Indeed its original name is present only in $w$, and a change there changes the reading modulo $M$ by activity.
+\item For $y\notin P$ with $u<y$, all visits to $y$ in this spelling have the same marked prefix modulo $H_y$. In the $w$ part this is $r_u^{-1}r_y H_y$. In the reversed part it is
+\[
+ r_u^{-1}d\alpha(r_y)H_y=r_u^{-1}r_y H_y
+\]
+by the choice of $P$. For $y\in P$ the original name occurs only in the first part, giving the same prefix formula there.
+\end{enumerate}
+Consequently if $v$ goes through, its crossing with the marked block $u$ proves the assertion.
+
+Consider the set
+\[
+ T=\{y\in R\mid u<y,\ y\text{ does not go through in the second lift}\}.
+\]
+We claim that $T$ qualifies in the definition of $Q$. It is disjoint from $P$ by the first observation. For each $y\in T$ we can change $y$ on the first trip of the return alone. Thus $h$ stays the same modulo $M$. Its outside prefixes are unaffected, so $d$ stays the same modulo $M$ too.
+
+We check $r_zH_z$ for $z\in V-T$ under this change of $y$. For $z\notin R$ use the first lift argument, sending the other new names back. For $z\in R$ with a visit at or before the last $u$, simply use that visit, which precedes every $y$. In the remaining case $z\in R$, $u<z$ and $z\notin T$. Thus $z$ goes through in the second lift. By the third observation on the second lift its prefix coset at this through block is unchanged. Before the change this coset is
+\[
+ r_u^{-1}r_z H_z .
+\]
+After the change we have the same formula with $y$ renamed, since the prefix identity of the second observation can itself be relabeled. The outside factor $r_u^{-1}$ stays fixed. This proves the required invariance of $r_zH_z$.
+
+The individual changes combine, keeping the new names of $\alpha$ fixed. This proves the claim and gives $T\subset Q$. Since $v\in R$, $u<v$ and $v\notin Q$, it must go through, as required.
+
+\emph{Checking the crossings.} Take any crossing in our constructed row. First suppose one block is an inactive letter $x$ on a single trip. At least $2$ cyclic gaps of the other block contain visits to this block $x$, since the blocks cross. Cut just before the trip and take such a gap avoiding the cut. It meets the trip in one interval containing some but not all visits to $x$. This name occurs nowhere else. Changing $x$ in the gap changes its reading modulo $M$, since otherwise cancellation of the surrounding factors would allow this partial change on the trip, contradicting maximal refinement. Apply the interval argument with the second lift to the gap in the constructed row. All its visits to $x$ have the same mark relative to the starting visit by the gap tests, so we have the comparison.
+
+Now suppose both letters are in $V$. Different blocks over the same letter lie on disjoint consecutive groups of trips, so cannot cross. For different letters the $2$ crossing blocks must occur on a common trip, since each occupies a single cyclic interval of trips or all $4$ trips. We include the turns on both adjacent trips. Each trip is an ordinary relabeling of the original path, read in one direction or the other. Thus it suffices to prove the comparison on the original outward path, using inversion if necessary.
+
+If the visits to the $2$ letters on this path are not separated, some $2$ visits to one enclose at least one visit to the other. Changing the enclosed visits changes the reading modulo $M$, by activity or by the presence of the distinguished occurrence outside the interval for an end letter. This uses cancellation of the unchanged prefix and suffix, as before. The interval argument gives the comparison.
+
+Otherwise write $u<v$ for the order of the visits. If $u\in P$, its block lies on the $2$ trips about one turn at $A$. On both trips the $u$ visits are nearer this turn than all $v$ visits. Thus there is no crossing. Likewise $v\in Q$ precludes a crossing by looking at the turn at $B$. Here $v$ cannot be the distinguished $a$ in the first case, nor $u$ the distinguished $b$ in the second. Our claim for separated letters now supplies the comparison.
+
+All crossings have passed in the arbitrary system $E$. By Theorem~\ref{exact} the row is common to all the categories. Its end crossing supplies the prescribed comparison, finishing the proof.
+\end{proof}
+
+Now let us ask for the smallest system containing one comparison. For $C=(a,g,b)$ write $C\in E$ for $g\in E_{ab}$ and put
+\[
+ B_C=\bigcap_{E\ni C}E
+\]
+with $H,M$ fixed. The intersection is over a collection containing at least the solution of Theorem~\ref{Mchoice} with all comparisons. By Theorem~\ref{intersection} it is itself a solution. In particular for $C$ outside $E^0$ the row just constructed for that collection, together with the compulsory system $E^0$, gives precisely $B_C$. Lemma~\ref{extract} also allows us to use one extracted diamond.
+
+Take the distinct $B_C$ strictly larger than $E^0$, ordered by inclusion. Denote this countable ordered set by $\mathcal P(H,M)$. A lower set is a subset containing with each member all smaller members.
+
+\begin{cor}\label{downsets}
+At fixed $H,M$ the easy families correspond in reverse order to the arbitrary lower sets $J$ of $\mathcal P(H,M)$. The correspondence is given by
+\[
+ E=E^0\cup\bigcup_{B\in J}B,\qquad J=\{B\in\mathcal P(H,M)\mid B\subset E\}
+\]
+with the empty lower set giving the least comparisons.
+\end{cor}
+\begin{proof}
+Use $B_C\subset E$ if and only if $C\in E$. The displayed union is a solution by putting the defining rows together. If $B_C$ strictly above $E^0$ is contained in this union, $C$ occurs in one of the chosen systems, so $B_C$ lies below that member. Thus we recover the lower set. Conversely every comparison of $E$ belongs to its own $B_C\subset E$. The order statement follows from Theorem~\ref{exact}.
+\end{proof}
+
+There is a finite list giving $B_C$ directly from $H,M$. For $C$ outside $E^0$, first name the marks by Lemma~\ref{renameE} to have different ends, using the same equivalent comparison for every solution. Fix a spelling of its word. Consider all lifts of the single row in Lemma~\ref{dlift} on those positions, retaining the marks, and keep the ones passing the full and gap tests with distinct names on the blocks. For each such lift $D$ form
+\[
+ E^0\cup E_H(\{D\}).
+\]
+Every resulting system realizes $C$, and every solution containing $C$ contains one of these systems. Apply this last observation to $B_C$ itself. Thus the finite list has a least member. Finiteness concerns the list of partitions, and makes no decidability assumption about the group tests.
+
+In fact every member of $\mathcal P(H,M)$ has only finitely many predecessors. Take one lift giving $B_C$. If $B_{C'}\subset B_C$ with $C'$ outside $E^0$, the comparison $C'$ comes from a crossing of this lift by relabeling, reversal and multiplication by stabilizers. The last $2$ operations do not change the system generated by a comparison. Up to a permutation of the alphabet there are only finitely many relabelings, given by the identifications among the finitely many letters. This proves the assertion.
+
+We can now see the relation with Theorem~\ref{idealtheorem}. The finite systems $B(D)$ correspond exactly to the finite lower sets. Indeed a finite list gives $E^0$ together with a finite union of systems $B_C$, one for each crossing before relabeling. Conversely each $B_C$ above $E^0$ is given by one diamond over $E^0$. Thus the ideal corresponding to a lower set consists of all its finite lower subsets.
+
+\section{The classification}\label{classification}
+
+We can now put the pieces together. Let us first give the parameter set in a form which can be used to produce examples, with no reference to a quantum group being classified. All words are on one countable alphabet.
+
+\begin{enumerate}
+\item Choose any list of marked strings $(a,w)$. Include the letter $a$ at both ends, with prefixes $1,[w]$. For each letter $b$ generate $H_b$ by the differences of successive marked prefixes at $b$, with all relabelings as in Proposition~\ref{freeH}.
+\item Choose any list of paths for $H$ with readings in $N(H)$. Generate $M$ by their readings, with ordinary relabelings and normal closure.
+\item Compute $E^0$ from rigid words and returns by Theorem~\ref{minimum}. For each further comparison $C$ take the least system $B_C$ in the finite list following Corollary~\ref{downsets}. Order the distinct systems so obtained by inclusion, and choose any lower set $J$.
+\end{enumerate}
+
+Keep $H,M,J$. The lists used in the first $2$ steps are discarded. Equivalently we can use the intrinsic conditions of Theorems~\ref{Hchoice} and \ref{Mchoice} for these steps.
+
+We can now prove Theorem~\ref{introC} in the introduction, which we restate here.
+
+\begin{thm}\label{classificationthm}
+The easy families $S_N\subset G_N\subset U_N^+$, with ordinary signed partitions and one category in all dimensions, are parametrized without repetitions by the disjoint union of the following sets.
+\begin{enumerate}
+\item The continuous data in Theorem~\ref{table}.
+\item The triples $(H,M,J)$ with $H,M$ as in Theorem~\ref{Mchoice} and $J$ any lower set of $\mathcal P(H,M)$.
+\end{enumerate}
+In the second list take $E=E^0\cup\bigcup_{B\in J} B$ and impose on the biunitary of partial isometries the relations of Definition~\ref{triple}. The category is given by the $3$ tests of Theorem~\ref{exact}.
+\end{thm}
+\begin{proof}
+Theorem~\ref{fork} gives the disjoint alternative. Theorem~\ref{table} settles the first part. In the second part the first $2$ choices are necessary and sufficient by Proposition~\ref{freeH} and Corollary~\ref{freeM}. For each pair, Theorem~\ref{minimum} constructs a solution with the least comparisons. Corollary~\ref{downsets} gives all the others, with recovery of the lower set. Finally Theorem~\ref{exact} recovers the first $2$ choices and gives the asserted presentation and category.
+\end{proof}
+
+Let us explain a few aspects of this result. The subgroups in it can be infinitely generated. The equality we use is equality of the marked families, with the fundamental matrices in the original bases. We are not classifying abstract isomorphisms of the underlying algebras. Nor does a parametrization without repetitions imply a uniform decision procedure for the word problems of the parameter groups. For undecidability of membership in a category of partitions see Faro{\ss} and Volz \cite{algo}.
+
+Let us compute a part of $\mathcal P(H,M)$ at period zero, with nontrivial stabilizers and unequal row sums. Use
+\[
+ M=1,\qquad H_a=H=\langle xy^{-1},x^{-1}y\mid x,y\in I\rangle
+\]
+for every $a$. A reduced word belongs to $H$ precisely when it returns to height zero and stays between $-1$ and $1$. Indeed the generators are walks of $2$ steps in this strip, and conversely such a walk returns to zero after every $2$ steps. Take the returns $T_a(xy^{-1})$ and $T_a(x^{-1}y)$ with fresh letters. They give exactly these parameters. In particular we have support period zero and the row sums generate the full group algebra of the free group, by Proposition~\ref{diagonal}.
+
+For distinct fresh letters put
+\[
+ C_n=(a,x_1\ldots x_n,b),\qquad B_n=B_{C_n}.
+\]
+In the first return the comparison from $a$ to $x$ gives $C_0$. In the second the comparison from $a$ to $y$ reads $x^{-1}$ and gives $C_1$ by reversal. The remaining crossings give the same systems by the double coset rule. Both are compulsory. Indeed lift the same returns in any solution. Each of $x,y$ must go through, since changing it on the outward trip alone changes the reading in the free group. Thus $E^0$ is generated by $C_0,C_1$ together with the automatic comparisons.
+
+Take $n\geq2$. Apply the construction to all solutions containing $C_n$. All letters of $w=x_1\ldots x_n$ are active and there is nothing to refine. The $2$ separations in Theorem~\ref{intersection} give
+\[
+ P=\{x_1\},\qquad Q=\{x_n\}.
+\]
+Indeed changing any later letter in forming $w\alpha(w)^{-1}$ leaves a reduced word going up to at least height $2$. Changing $x_1$ alone works, since $s_z$ for the remaining interior letters misses $x_1$, and $d=x_1(x'_1)^{-1}\in H$. At the other end use $w^{-1}\beta(w)$ and the lower boundary of the strip. Changing $x_n$ leaves $d$ alone.
+
+For example, here are the trips for $n=3$, all read outwards, with $x,y,z$ in place of $x_1,x_2,x_3$.
+\[
+ \begin{array}{|c|c|c|c|}\hline
+ \text{trip}&\text{first step}&\text{second step}&\text{third step}\\ \hline
+ 0&x&y&z\\
+ 1&x'&y&z\\
+ 2&x'&y&z'\\
+ 3&x&y&z'\\ \hline
+ \end{array}
+\]
+The letter $y$ crosses both ends. Its comparison with $b$ reads $yz$, and this is how $C_3$ forces $C_2$.
+
+In general $x_2,\ldots,x_{n-1}$ cross $b$ and give all the lengths from $2$ to $n-1$. Conversely every crossing can be read on one trip, hence comes from some $C_j$ with $0\leq j\leq n$. Thus $B_n$ is generated over $E^0$ by $C_2,\ldots,C_n$. The inclusions
+\[
+ E^0\ \subsetneq\ B_2\ \subsetneq\ B_3\ \subsetneq\ B_4\ \subsetneq\ \ldots
+\]
+are strict, since the absolute charges in $B_n$ are at most $n$.
+
+In fact these are all the elements below $B_n$, with $E^0$ understood. A comparison outside $E^0$ in this system reduces, up to stabilizers and reversal, to a relabeling of some $C_j$ with $2\leq j\leq n$. The lower heights of its steps are all different, and the final mark is at height $j$. Only the first step could share the initial mark. We can change its name freely by left multiplication by an element of $H$. Now Lemma~\ref{renameE} gives back $C_j$ itself by naming the marks distinctly. Thus the comparison generates exactly $B_j$.
+
+To locate some familiar parts of the answer, write $F'=[F,F]$ and $L_d=\ker(c\bmod d)$, with $L_0=\ker c$. Here are several restrictions on the second list. Each condition in the right column is necessary and sufficient for the condition on the left.
+\[
+ \begin{array}{|l|l|}\hline
+ \text{condition}&\text{test}\\ \hline
+ K_N\subset G_N&M\subset F'\\
+ G_N\subset K_N^+&a\in H_a\\
+ G_N\subset O_N^+&a\in H_a,\ a^2\in M\\
+ G_N\subset S_N^+&M=F\\
+ v_i=v_j\text{ for all }i,j&L_0\subset M\\
+ \text{free diagonal group}&M=1\\
+ p_{ij}\text{ commute among themselves}&1\in E_{ab}\quad(a\ne b)\\ \hline
+ \end{array}
+\]
+The first test uses the individual exponent sums. The third follows from $u_{ij}=p_{ij}v_i$, since a self-adjoint row sum which commutes with the projections in its row gives self-adjoint coordinates. For the fourth the row sums are one exactly when the matrix is magic. The fifth uses the fact that the normal closure of the differences $ab^{-1}$ is $L_0$. The other tests are immediate from the definitions.
+
+Thus \cite{full} and \cite{normal} concern different parameters. In the group-theoretical case of Raum and Weber \cite{rwc,rwg,rw} the diagonal generators are involutions. See \cite{cubes} for the corresponding cubes and spheres. The unitary extension is due to Laura Maa\ss en \cite[Chapter 4, Lemma 4.5.18 and Theorem 4.5.19]{maassen}.
+
+\begin{prop}[Maa\ss en]\label{semi}
+For $H_a=F$ and $E_{ab}=F$ throughout, the remaining choices are all normal subgroups $M$ invariant under ordinary relabelings. The resulting family is
+\[
+ G_N=\widehat{\Gamma}_N\rtimes S_N
+\]
+with $S_N$ permuting the marked generators of $\Gamma_N$.
+\end{prop}
+\begin{proof}
+There is one mark per letter, so we have ordinary relabeling invariance. The presentation says that $p$ is classical and commutes with all row sums. The universal algebra is $C^*(\Gamma_N)\otimes C(S_N)$, since $q=p$ automatically. On the generators the comultiplication is given by
+\[
+ \Delta(p_{ij})=\sum_l p_{il}\otimes p_{lj},\qquad
+ \Delta(v_i)=\sum_l p_{il}v_i\otimes v_l .
+\]
+This is the indicated semidirect product.
+\end{proof}
+
+For variants without invariance under identifying letters see the skew categories of Maa\ss en \cite{maasskew} and the graph categories of Gromada \cite{graph}.
+
+We can also locate the globally colorized categories of Gromada \cite{global}, where we can permute the signs of a row arbitrarily. In our interval the test is
+\[
+ a\in H_a,\qquad a^2b^{-2}\in M
+\]
+for all letters $a,b$. Indeed, rearranging the signs of the alternating $4$-block gives the block $+,+,-,-$. Turning the last leg upstairs gives $x^2x^*=x$ on each coordinate, hence $q_{ij}p_{ij}=q_{ij}$. Thus $q_{ij}\leq p_{ij}$ and equality follows by summing along the row. Rearranging the signs of $aa^{-1}bb^{-1}$ gives the other condition. Conversely, under these conditions the common square $c=v_i^2$ commutes with every $v_i$ and every $p_{ij}$, and $u_{ij}^*=c^{-1}u_{ij}$. Thus only the number of negative signs matters. In particular $s=1$ or $2$, as in \cite{normal}.
+
+One feature of the classification is that the amount of freedom in the last parameter can vary considerably. We work out completely the case in which all row sums are equal. We will need this computation to understand the support period.
+
+\begin{lem}\label{chargeH}
+For each $a$ we have
+\[
+ m\mathbb Z=c(H_a)=\{r\in\mathbb Z\mid a^r\in H_a\}.
+\]
+In particular every full reading has charge in $m\mathbb Z$ and the lower heights of a block agree modulo $m$, with equality as integers at $m=0$.
+\end{lem}
+\begin{proof}
+Send all letters in a stabilizer word to its marked letter. The converse follows by taking the charge of $a^r$. Definition~\ref{period} gives the first equality. Now use $M\subset H_a$ and take charges in the gap tests.
+\end{proof}
+
+Suppose $v_i=z$ for all $i$. For a graph on the integers modulo $m$ we write $r\sim t$ for adjacency of distinct vertices, using the integers themselves when $m=0$.
+
+\begin{thm}\label{common}
+The monomial easy families with common row sum have the following parameters, without repetitions.
+\begin{enumerate}
+\item Choose the scalar order $k$ and the period $m\geq0$, with $k\mathbb Z\subset m\mathbb Z$.
+\item Choose $S_N$ or $S_N^+$ at each vertex, the same choice throughout.
+\item Choose an arbitrary translation invariant graph on the vertices.
+\end{enumerate}
+The model is $u=p_0z$ of Definition~\ref{shift}, with the ordinary shift. The classical version is $\mathbb Z_k S_N$.
+\end{thm}
+\begin{proof}
+Equality of the row sums gives $M=L_k$, with $L_\infty$ interpreted as $L_0$. Indeed the reading of a word is $z$ to its charge, and $z$ has order $k$ by Proposition~\ref{orders}. By Lemma~\ref{chargeH}, $H_a=L_m$ for every $a$. Thus comparisons between different letters depend only on the charge modulo $m$. All ordered pairs of different letters give the same set of residues, and it is stable under negation. At equal ends the computation in Proposition~\ref{compute} gives precisely the same set with zero added, since every crossing originally has different letters at its ends.
+
+The choice at zero is commutation of the entries of $p$ among themselves. A comparison of charge $d$ gives commutation of the entries of $p$ with those of $z^d p z^{-d}$. These are exactly the graph relations. Conversely the translates $p_r=z^r p z^{-r}$ and $z$ recover the whole graph product and shift presentation, since $z=\sum_j u_{ij}$. This proves the asserted model.
+
+To see directly that every choice is easy, impose the $2$ separate singletons on signs $+,-$ to get the common row sum. For finite $k$ take also $k$ separate positive singletons. For $m>0$ take a return on $m$ distinct fresh positive letters with the names on the way back all new. This gives charge $m$ in the marked stabilizer, with no crossing. The original common sum relation already puts $L_0$ in every stabilizer. At $m=0$ no return is needed.
+
+For each desired distance $d\geq0$ use the diamond on $d$ distinct positive letters, all copies separate, with positive seams. The full reading has charge zero and the only repeated letters are the ends, whose gaps have charge zero. The only crossing is between the ends and has comparison of charge $d$. This realizes precisely the required choices by Theorem~\ref{exact}. The classical assertion follows from Proposition~\ref{orders}.
+\end{proof}
+
+In particular this part of the last parameter is just a power set. At a fixed positive $m$ we have $2^{1+\lfloor m/2\rfloor}$ choices, including the choice at zero. At $m=0$ we have continuum many, even with the scalar group and the marked diagonal torus prescribed.
+
+For instance with $m=5$ we can use neither, either or both of the distances $1,2$. On the left below we impose the commutations at distance $1$, on the right at distance $2$.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\step in {0/1,5.6/2}{
+\begin{scope}[shift={(\x,0)}]
+\foreach \i in {0,...,4}{
+\draw[magenta,thick] ({90-72*\i}:1.15)--({90-72*(\i+\step)}:1.15);
+\fill[blue] ({90-72*\i}:1.15) circle(2.1pt);
+\node at ({90-72*\i}:1.5) {$\i$};}
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+The $2$ graphs are isomorphic. They give different families, since the shift by one is specified. We can read the distinction on the comparison of $p$ with $zpz^*$.
+
+\section{Positive support period}\label{positive}
+
+There is a substantial simplification at $m>0$. We will give it for arbitrary scalar order, including $k=\infty$. The proof will explain what can replace the use of a positive row of length $k$ in \cite{cyclic}. In the case $K_N\subset G_N$ compare the upper endpoint argument in \cite{full}.
+
+Suppose first that the row sums are not universally equal, in the sense that $xy^{-1}\notin M$ for different letters $x,y$. The distinction is important. Looking only at the classical version could lead us to treat equalities holding in the abelianization as equalities in the group.
+
+\begin{lem}\label{short}
+For $m>0$ we have $aP\in H_a$ for every positive string $P$ of length $m-1$. If the row sums are not universally equal, then
+\[
+ a^h\in E_{ab}\qquad(1\leq h<m)
+\]
+for arbitrary letters $a,b$.
+\end{lem}
+\begin{proof}
+Lift the return at $a$ on the spelling $a^m$, using Lemma~\ref{lifts}. Give different names to different blocks, keeping $a$ on the marked pairs. The first trip has lower heights
+\[
+ 0,1,\ldots,m-1 .
+\]
+By Lemma~\ref{chargeH} its letters are distinct, and only the first one can belong to the marked block. Its reading belongs to $H_a$. Sending the first letter to $a$ and the remaining letters to arbitrary letters proves the first assertion.
+
+If a letter at height $h$ with $1\leq h<m$ is absent from the other trip, it occurs exactly once in the entire lifted row. Changing this letter in the full reading gives equality of arbitrary row sums, by cancellation of the surrounding unitaries. Thus the letter goes through, and crosses the marked block. In the comparison measured from the first marked pair, send the preceding $h$ letters to $a$ and the letter at height $h$ to $b$. This gives the stated comparison.
+\end{proof}
+
+This is one advantage of doing the classification with lifts. The spelling $a^m$ can be used without knowing whether the partition on $m$ positive legs with a single block has anything to do with the category.
+
+Write $U=\bigcap_a H_a$. For any word $g$ we have $g\in U$ precisely when $g\in H_a$ for a fresh letter $a$, by relabeling this letter. If $P,Q$ use distinct fresh positive letters and have length $m-1$, put $\alpha=\delta(-e),\ \beta=\delta(f)$ for an arc $a^e X b^f$. We have
+\[
+ \Delta=(aP)^\alpha [P^{-\alpha} X Q^\beta](bQ)^{-\beta}.
+\]
+Here an exponent zero on a string means the empty string and $P^{-1}$ means $P^*$. For a gap between distinct visits the middle string avoids the end letter. Thus its reading belongs to $U$ by Lemma~\ref{short}. The singleton gaps already belong to $M$. By Proposition~\ref{compute} this proves
+\[
+ H_a=\langle U,\,aP\mid P\text{ positive of length }m-1\rangle .
+\]
+In particular at $m=1$ we recover the formula $H_a=\langle U,a\rangle$ from \cite{normal}. At $m=2$ we have $H_a=\langle U,ax\mid x\in I\rangle$.
+
+For the next argument fix $i,j$ and put $P_t=v_i^t p_{ij}v_i^{-t}$. The indices can be read modulo $m$. In particular $P_0=p_{ij}$ and $P_{m-1}=q_{ij}$.
+
+\begin{lem}\label{transport}
+If the row sums are not universally equal, for every coordinate $x$ we have
+\[
+ P_t x=x P_{t-1}
+\]
+whenever $1\leq t<m$.
+\end{lem}
+\begin{proof}
+In the first assertion of Lemma~\ref{short} change the letter at height $h$ to $b$ and give all others the name $a$. Cancel $a^m$ on the right in $H_a$. The second assertion of that lemma then gives the $2$ relations
+\[
+ a^h b a^{-h-1}\in H_a,\qquad a^h\in E_{ab}\qquad(1\leq h<m).
+\]
+With $a$ assigned $i$ and $b$ assigned $r$, these say
+\[
+ P_{-h} v_r=v_r P_{-h-1},\qquad [P_{-h},p_{rl}]=0 .
+\]
+Take $h=m-t$ and multiply, using $x=p_{rl}v_r$.
+\end{proof}
+
+For $m=2$ this gives $q_{ij}x=xp_{ij}$ for \emph{every} coordinate $x$. At $m=3$ there is an intermediate projection. We can move $q_{ij}$ through any $2$ coordinates, ending with $p_{ij}$. There is no permission in the lemma to continue indefinitely through arbitrary coordinates in the same direction.
+
+We can now prove Theorem~\ref{introD} in the introduction. We recall the statement.
+
+\begin{thm}\label{length}
+In the monomial interval with $m>0$, the least positive $r$ for which all products of $r$ coordinates are normal partial isometries in every dimension is $m$, with one exception. If all row sums equal $z$ and some entries from different matrices $z^t p z^{-t}$ fail to commute, no such $r$ exists.
+\end{thm}
+\begin{proof}
+First suppose the property holds at $r$. In the tensor power $u^{\otimes r}$ the entries in the row $(i,\ldots,i)$ are normal partial isometries with orthogonal range projections, by unitarity. Hence their sum $v_i^r$ commutes with these projections. Summing the projections over columns beginning with $j$ gives $p_{ij}$, starting the summation at the last factor. Thus $m\mid r$. This argument also excludes every $r>0$ when $m=0$.
+
+For unequal row sums use Lemma~\ref{transport}. Given $w=x_1\ldots x_m$, use $P^{(j)}_t$ for the projections above associated to the coordinate $x_j$, and put $R_j=P^{(j)}_{j-1}$. Moving the range projection of $x_j$ to the left through the preceding coordinates takes it from index $0$ to index $j-1$. Moving its initial projection to the right through the following coordinates takes it from index $m-1$ to index $j-1$. Consequently
+\[
+ ww^*=R_m\ldots R_1,\qquad w^*w=R_1\ldots R_m .
+\]
+Every initial product $R_j\ldots R_1$ is self-adjoint by the same calculation with the first $j$ coordinates and their adjoints. It is a projection by induction, since $R_j$ then commutes with the preceding product. The $2$ products displayed above are adjoints of each other and hence equal.
+
+For a common row sum the exception in the statement means exactly that the graph of Theorem~\ref{common} is incomplete. In this model a product of length $m$ is one coordinate from each successive magic matrix, followed by $z^m$. For a complete graph these projections commute and $z^m$ fixes all of them. This proves the assertion in this case.
+
+For a missing edge, use $N=2$ and the $2$ by $2$ magic matrices of Lemma~\ref{separate}. At the $2$ nonadjacent vertices use rank one projections $P,Q$ onto different, nonorthogonal lines of $\mathbb C^2$. At the other vertices use the identity matrix. This represents the vertex algebra since every imposed commutation holds. For length $lm$ the product of the first diagonal coordinates, after removal of $z^{lm}$ on the right, has image $(PQ)^l$ in the vertex algebra, ordering the $2$ vertices suitably. Its norm is strictly between zero and one. Hence it is not a partial isometry. The vertex algebra embeds in the full crossed product and right multiplication by a unitary preserves partial isometries. This rules out every multiple of $m$.
+\end{proof}
+
+Let us now return to crossings. At positive period we can give a representative of $B_C$ without going through a list of lifts. The following argument adapts the method of \cite{cyclic} to the transport just obtained. We continue to assume unequal row sums, since Theorem~\ref{common} already gives independent choices of distances in the other case.
+
+Call $2$ visits to the same lower residue neighbors if they are consecutive in the list of visits to this residue. There can be many other steps between them.
+
+\begin{prop}\label{join}
+The blocks of neighboring visits to the same residue can be joined in the category, with all signs and positions retained.
+\end{prop}
+\begin{proof}
+Write the interval of the visits as $eXf$, showing the end signs. Remove the common edge from the cycle of $m$ edges, leaving a path with vertices numbered $0,\ldots,m-1$ in the positive direction from the target of the removed positive edge to its source. At $m=2$ keep the $2$ edges of the cycle distinct, and at $m=1$ the remaining path is a vertex. The walk $X$ stays in this path.
+\begin{center}
+\begin{tikzpicture}[x=1.6cm,y=.75cm,>=Stealth]
+\foreach \i/\s in {0/3,1/2,2/1,3/0}{
+\fill[magenta] (\i,0) circle(2.2pt);\node[below] at (\i,0) {$P_{\s}$};}
+\foreach \i in {0,1,2}{\draw[->,thick,magenta] (\i+.08,0)--(\i+.92,0);}
+\draw[->,dashed,blue,thick] (3,.1) to[bend right=28] node[above] {removed edge} (0,.1);
+\end{tikzpicture}
+\end{center}
+Use $P_{m-1-h}$ at vertex $h$, as drawn for $m=4$. Lemma~\ref{transport} and its adjoint move these projections through the coordinates of the walk. Thus for every product $W$ along $X$ we have
+\[
+ P^{-e}_{ij}W=WP^f_{ij}.
+\]
+By orthogonality the product $u_{ij}^e W u_{rl}^f$ vanishes if precisely one of $i=r$, $j=l$ holds. This says exactly that the diagonal projection imposing equality of the $2$ end indices intertwines. Bending gives a partition in the category by Proposition~\ref{ind}. Applying the projection joins the indicated blocks.
+\end{proof}
+
+Take a path $w$ with distinct fresh ends $a,b$. Call a letter essential if changing it throughout $w$ to a fresh letter changes $H_a[w]H_b$. All other letters can be changed simultaneously without changing this double coset. Indeed first use distinct fresh names and compose the individual equalities by relabeling as in Lemma~\ref{split}. Then send the fresh names wherever desired, keeping $a,b$ fixed.
+
+Make a string $w_0$ as follows. In the trip $AwB$, at each residue retain the essential letters and the marked ends. If some are retained there, absorb the other visits into them by successive joins of neighbors at this residue. Use a fixed order of joins, for example always the leftmost available pair consisting of a retained and an unretained block. If none are retained at an occupied residue, use one new name for all visits there, different at different residues. Each letter of $w$ has a single residue by the path condition. Use the same resulting spelling on every trip.
+
+\begin{lem}\label{one}
+For any solution with the given $H,M$ we have
+\[
+ [w]\in E_{ab}\quad\Longleftrightarrow\quad D_{ab}(w_0)\text{ belongs to the category}.
+\]
+The word $w_0$ depends only on the indicated path, ends and stabilizers.
+\end{lem}
+\begin{proof}
+Use first the solution with all comparisons from Theorem~\ref{Mchoice}. Its category contains $D_{ab}(w)$, since the path retraces itself and the gaps pass. The joins of Proposition~\ref{join} give $D_{ab}(w_0)$. Thus the full word and gaps of the latter work in every solution. Its end comparison gives $[w]$ up to the prescribed double coset, proving one implication.
+
+Suppose the comparison holds. Take a lift by Lemma~\ref{dlift}, giving different names to different blocks. It reads
+\[
+ A W_0 B W_1^* A W_2 B W_3^* ,
+\]
+where one relabeling sends each $W_j$ to $w$. The $4$ readings have the same double coset between $H_a,H_b$, by comparing the visits to the marked ends. A name missing from any one trip can be changed without affecting this common double coset, by using that trip as representative. All such changes can be made simultaneously by the preceding relabeling argument.
+
+Over each essential letter there is therefore a block meeting all $4$ trips. Otherwise we could change all names over that letter and then relabel to change just this letter in $w$, a contradiction. Keep one such block per essential letter. At a residue with neither essential letters nor marked ends, join all visits over all $4$ trips by Proposition~\ref{join}, and keep the resulting block too.
+
+Every $2$ kept blocks cross, by choosing visits alternately on the $4$ trips. They also cross the $2$ end blocks, which cross each other. Relabel these comparisons by the map to $w$ followed by the changes giving $w_0$, using the common final name on each joined block. Every block of $D_{ab}(w_0)$ is represented. Thus every comparison needed there holds, proving the result by Theorem~\ref{exact}.
+\end{proof}
+
+As in \cite{cyclic,normal}, take all the distinct systems
+\[
+ B_w=E^0\cup E_H(\{D_{ab}(w_0)\})
+\]
+strictly larger than $E^0$, ordered by inclusion. Use all paths with fresh ends, including the empty path.
+
+\begin{thm}\label{lower}
+At positive support period and fixed $H,M$ with unequal row sums, the systems $B_w$ just described give precisely $\mathcal P(H,M)$. Thus the last choices correspond to arbitrary lower sets of these systems.
+\end{thm}
+\begin{proof}
+For any solution $E$ the test $B_w\subset E$ is precisely $[w]\in E_{ab}$ by Lemma~\ref{one}. Thus $B_w=B_C$ for $C=(a,[w],b)$.
+
+Conversely, take $C$ outside $E^0$. By Lemma~\ref{renameE} and the reduction following it we have one and the same arc $x^e X y^f$ for the test of $C$ in every solution, with $X$ avoiding the ends. Apply the padding formula at the beginning of this section. The path $P^{-\alpha} X Q^\beta$ has fresh ends, and its internal gaps pass since the extra letters are fresh. Its end comparison is equivalent to $C$ by the double coset rule. Thus $B_C$ is the system of this path, as claimed. Apply Corollary~\ref{downsets}.
+\end{proof}
+
+With a common row sum we have instead the independent choices of distances of Theorem~\ref{common}. In both cases we have an explicit description of the ordered set of Section~\ref{optional}.
+
+\section{Support period zero}\label{zero}
+
+What happens when the walk takes place on the line, with no return imposed on the translates of an individual projection? By Lemma~\ref{chargeH} the scalar group must be the circle. At first sight we seem to have lost our main tool, the possibility of completing a walk by going once around the cycle. However the line has an advantage of its own. If several visits to a block are allowed, they must take place at exactly the same height.
+
+Throughout this section $m=0$. Thus the classical version is $\mathbb T H_N^s$ for some $1\leq s\leq\infty$. The case $s=\infty$ is the full reflection problem of \cite{full}. We will start with a computation on $2$ rows, which works for all $s$.
+
+\begin{thm}\label{ratio}
+For $N\geq2$ and $i\ne j$ the unitary $v_i v_j^*$ has order exactly $s$. In particular over $\mathbb T S_N$ at period zero the row sums are equal.
+\end{thm}
+\begin{proof}
+Take a row and a block $b$ with lower height $h$. Assign $i$ to this block and $j$ to all other blocks. Write $z=v_j$ and $r=v_i v_j^*$. A positive occurrence of $b$ contributes $rz$, a negative one $z^{-1}r^{-1}$. On moving all powers of $z$ to the right, we get
+\[
+ 1=v_w=z^h r^{c_b(w)}z^{-h}.
+\]
+Indeed each occurrence contributes at the lower end of its step, the other letters contribute just steps, and the total charge is zero. Taking the gcd proves the power relation at finite $s$. The classical diagonal matrices realize every allowed ratio, proving equality also at infinite order.
+\end{proof}
+
+For example, consider the row with signs and heights
+\[
+ \begin{array}{|c|r|r|r|r|r|r|r|r|}\hline
+ \text{leg}&x&a&b^{-1}&y^{-1}&y&a&b^{-1}&x^{-1}\\ \hline
+ \text{height}&0&1&1&0&0&1&1&0\\ \hline
+ \end{array}
+\]
+and suppose it belongs to the category. Keeping just $a$ on row $i$ and using row $j$ elsewhere gives $z r^2 z^{-1}=1$. The surrounding excursion disappears from the order computation. In the rest of the fixed vector equation we cannot in general erase this excursion.
+
+The theorem settles the whole case $s=1$ here, by Theorem~\ref{common}. There is a second consequence of a nonzero block charge, this time concerning the projections.
+
+\begin{thm}\label{commute}
+At period zero with $2\leq s<\infty$ we have
+\[
+ [p_{ij},p_{kl}]=0,\qquad [p_{ij},v_k v_l^*]=0
+\]
+for all indices in every dimension.
+\end{thm}
+\begin{proof}
+Take a block of nonzero charge, positive after reflection and change of signs if necessary. There are $2$ successive positive visits in cyclic order, since there are more pluses than minuses and the charge is at least $2$. Write the gap as $a X a$, with both visits at lower height $h$. The walk $X$ goes from $h+1$ to $h$, so $c(X)=-1$.
+
+Assign $i$ to $a$ and $k$ to all other letters. The gap reading gives
+\[
+ [p_{ij},v_i v_k^*]=0 .
+\]
+Taking products of the adjoint of one such ratio with another gives the assertion for arbitrary $k,l$.
+
+Consider the traversals of the edge from $h$ to $h+1$ inside $X$. Their signed sum is $-1$. Each block internal to $X$ using this edge contributes a multiple of $s$, since all its visits are on this edge. Thus some block $b$ at this very height meets both $X$ and its complement. It crosses $a$.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.95cm,>=Stealth]
+\draw[gray!55] (-.45,0)--(8.45,0) (-.45,1.35)--(8.45,1.35);
+\node[left] at (-.45,0) {$h$};\node[left] at (-.45,1.35) {$h+1$};
+\draw[->,very thick,magenta] (0,0)--(1,1.35) node[midway,left] {$a$};
+\draw[very thick,brown,dashed] (1,1.35) .. controls (2,2.4) and (2.5,1.5) .. (3.4,1.35);
+\draw[->,very thick,blue] (3.4,1.35)--(4.6,0) node[midway,right] {$b^{-1}$};
+\draw[very thick,brown,dashed] (4.6,0) .. controls (5.4,-.3) and (6,-1) .. (7,0);
+\draw[->,very thick,magenta] (7,0)--(8,1.35) node[midway,right] {$a$};
+\draw[<->] (1,-.95)--(7,-.95) node[midway,below] {$X$};
+\end{tikzpicture}
+\end{center}
+The picture shows a negative visit to $b$. Either sign works. With the same assignment as for the gap, the corrected arc word to this visit gives $v_i v_k^*$, since its total charge is zero and only the initial letter uses $i$. The crossing test therefore gives commutation of $p_{ij}$ with the conjugate of $p_{kl}$ by $v_i v_k^*$. This unitary commutes with $p_{ij}$, proving the assertion.
+\end{proof}
+
+There is an alternative description of the first parameter in this situation. Since all the ratios commute with $p$, every $H_a$ contains every $xy^{-1}$. For a gap with distinct end positions, we can change either end correction $a$ or $a^{-1}$ in $\Delta$ to a fresh letter or its inverse, by multiplying on the left or right by such a ratio. The resulting word misses $a$, so it belongs to $U=\bigcap_b H_b$. The ratios themselves belong to $U$. The generators of Proposition~\ref{compute} therefore give
+\[
+ H_a=U\qquad\text{for all }a.
+\]
+At positive period we had the extra generators $aP$. Here they are absent, even though no coordinate is required to be normal.
+
+Let us remove the first row sum, keeping the order of multiplication fixed. Put
+\[
+ z=v_1,\qquad r_i=v_i z^{-1},\qquad x_{ij}=u_{ij}z^{-1}=p_{ij}r_i .
+\]
+We have $r_1=1$. We can now prove Theorem~\ref{introE} in the introduction, which we restate as follows.
+
+\begin{thm}\label{signs}
+At period zero with classical version $\mathbb T H_N^s$ the order of $v_iv_j^*$ for $i\ne j$ is exactly $s$. For $2\leq s<\infty$ the entries of $p$ commute with one another and with all these ratios. In particular at $s=2$ we have
+\[
+ u=xz,\qquad z=v_1,\qquad x=uz^{-1},
+\]
+with $x$ a classical signed permutation matrix having first row sum one. The algebra of $G_N$ is then generated by $z$ and the coordinates of $x$. The spectrum of the commutative algebra generated by these coordinates is the entire set of such signed permutation matrices.
+\end{thm}
+\begin{proof}
+The first $2$ assertions are Theorems~\ref{ratio} and \ref{commute}. Take $s=2$. The unitaries $r_i$ and $r_i r_j^{-1}$ are involutions by Theorem~\ref{ratio}. Thus $r_i r_j=r_j r_i$. Theorem~\ref{commute} gives all other commutations, and the entries of $p$ describe an ordinary permutation. Every indicated numerical matrix occurs by evaluation on the classical version. Finally $u=xz$.
+\end{proof}
+
+The assertion concerns one matrix. The matrices $z^h x z^{-h}$ need not commute with one another. We next determine just how little we can require, and then how much we can require, for every $s$.
+
+For $2\leq s<\infty$ introduce the discrete group
+\[
+ D_{s,N}=\langle r_1,\ldots,r_N\mid r_1=1,\ (r_i r_j^{-1})^s=1\text{ for all }i,j\rangle .
+\]
+Define a unital algebra $A_{s,N}$ and a matrix $x$ over it by
+\[
+ A_{s,N}=C(S_N)\otimes C^*(D_{s,N}),\qquad x_{ij}=p_{ij}r_i ,
+\]
+where $p$ is the classical permutation matrix. At $s=1$ take $A_{1,N}=C(S_N^+)$ and $x=p$. In both cases the first row sum of $x$ is one. We use the full unital free product below.
+
+\begin{thm}\label{upper}
+For $1\leq s<\infty$ the largest easy family of period zero and classical version $\mathbb T H_N^s$ is given by
+\[
+ C(G_N^{\max})=A_{s,N}*C^*(\mathbb Z),\qquad u=xz ,
+\]
+where $z$ generates the second factor. Inside $K_N^{++}$ it is defined by the single row $(ab^{-1})^s$ on $2$ different blocks. At $s=\infty$ the largest family is $K_N^{++}$.
+\end{thm}
+\begin{proof}
+For $s=1$ the row is the pair of separate singletons and the assertion follows from Theorem~\ref{common}. Let $s\geq2$ be finite. For the indicated row the first test is $(v_iv_k^*)^s=1$. The gaps at $a$ give commutation of $p_{ij}$ with $v_iv_k^*$ and those at $b$ give the corresponding inverse relations, with all assignments. Equivalently all ratios commute with all the projections as in Theorem~\ref{commute}. The comparison on the arc $ab^{-1}$ now gives precisely commutation of the entries of $p$.
+
+These relations hold for every family in question by Theorems~\ref{ratio} and \ref{commute}. They also give the displayed free product. Indeed, in it take $v_i=r_i z$. Then $q_{ij}=z^*p_{ij}z$, which is magic, and the $3$ tests hold. Conversely the row recovers the first factor by $r_i=v_i v_1^*$ and leaves the unitary $v_1$ arbitrary. The maps are inverse on generators. Proposition~\ref{classical} gives the required classical version.
+
+The period is zero. For instance specialize the $r_i$ to one and take a magic matrix of size $2$ with diagonal projection $P$ on $l^2(\mathbb Z)$ projecting onto the vector at zero, with $z$ the bilateral shift. No positive power of $z$ commutes with $P$. The same model works at $s=\infty$, where $K_N^{++}$ has the prescribed classical version and already contains all the families under consideration.
+\end{proof}
+
+For the lower endpoint let $X_{s,N}$ be the ordinary space of monomial matrices with phases in $\mathbb Z_s$ and first row sum one, using $\mathbb T$ at infinity. As a space this is
+\[
+ X_{s,N}= S_N\times\mathbb Z_s^{N-1}.
+\]
+We need no group structure on this space. Take a copy at each integer, with coordinate matrix $x_h$. Use the shift satisfying $z x_h z^*=x_{h+1}$.
+
+\begin{thm}\label{lowerzero}
+For every $1\leq s\leq\infty$ the smallest easy family of period zero and classical version $\mathbb T H_N^s$ is given by
+\[
+ C(G_N^{\min})=C(X_{s,N}^{\mathbb Z})\rtimes\mathbb Z,\qquad u=x_0 z .
+\]
+Its category consists of the rows of total charge zero with constant lower height on each block and individual charges in $s\mathbb Z$.
+\end{thm}
+\begin{proof}
+Let $\mathcal R$ be the indicated list. Every family under consideration has its category contained in $\mathcal R$, by Lemma~\ref{chargeH} and the classical version. We prove that the equations of $\mathcal R$ inside $K_N^{++}$ give exactly the displayed algebra.
+
+In the proposed model $p$ is the permutation part of $x_0$, the row sums are $v_i=r_{i,0}z$ with $r_{1,0}=1$, and $q=z^{-1}pz$. Move each power of $z$ in a row to the right. Every phase occurs at the lower height of its step. Thus the full reading is one by the charge conditions. Every gap has charge zero and gives a function on the product space, which commutes with the projections. All their translates commute too. This proves the equations. The generators recover $z$ by the first row sum and hence all $x_h$.
+
+Conversely, in the universal algebra of the list use $z=v_1$, $r_i=v_i z^{-1}$. All returns on strings of distinct fresh letters of total charge zero are in $\mathcal R$, with the same names on the way back. They give commutation of $p$ with every reading of charge zero, by relabeling. Similarly the diamonds on strings of distinct fresh letters of arbitrary charge, with each letter shared on all trips and positive seams, belong to $\mathcal R$. They give every comparison. Thus all translates of $p$ commute among themselves and with all translates of the $r_i$, since the latter have charge zero and the kernel of charge is normal.
+
+For clarity, we verify the phase relations separately. To write $z^h r_i z^{-h}$ take a walk from $0$ to $h$, put $v_i v_1^{-1}$ there and retrace the walk. Use a distinct letter on each edge of the outward walk with its mirror on the return, all assigned to row $1$. Use $2$ more letters for the middle steps, assigned to $i,1$. Call this spelling $W$. Every letter has constant lower height. For another such spelling $V$ take disjoint names. The row
+\[
+ W V W^* V^*
+\]
+belongs to $\mathcal R$ since each spelling has total charge zero and the individual charges cancel. Hence all the shifted ratios commute. At finite $s$ the row $W^s$ with the same names on all copies likewise gives the required $s$-th power. This includes $s=1$.
+
+We have thus obtained commuting copies of the functions on $X_{s,N}$, shifted by $z$. The universal property of the crossed product gives the inverse map. The model has period zero, by the independent permutation coordinates at distinct heights for $N\geq2$. Its classical version follows from the charge computation, using $(ab^{-1})^s$ for finite $s$. At infinity all blocks are balanced. Hence its category is contained in $\mathcal R$ as well, proving equality and minimality.
+\end{proof}
+
+At $s=2$ we have $D_{2,N}=\mathbb Z_2^{N-1}$, since the generators other than the first are commuting involutions with no other relations. Thus we can start with one classical signed permutation matrix with the first sign fixed, and a completely free unitary. Conjugation by the unitary gives all the other copies. This is the upper endpoint of Theorem~\ref{signs}.
+
+For $s=2$ the $2$ endpoints use exactly the same classical space at each integer. At one end take the full free product of the copies of the function algebra, and at the other take commuting copies with all choices of their points allowed. In both cases the shift is present. To see the first assertion directly, the free product of copies indexed by $\mathbb Z$ crossed by their shift is generated by the zeroth copy and the shift unitary, with no relations between them. The universal properties give inverse maps.
+
+Already in size $2$ we can distinguish the endpoints. Use the specialization to permutation matrices in the upper model, and at vertices $0,1$ use $2$ noncommuting projections in the magic matrices. This gives
+\[
+ [p_{11},z p_{11}z^{-1}]\ne0
+\]
+in the upper algebra, whereas the commutator vanishes at the lower endpoint. This is a distinction between the copies, invisible in the classical description of a single one.
+
+The case $s=\infty$ of the lower endpoint is the line model of \cite{full}. At $s=1$ we recover the complete graph with classical vertices of Theorem~\ref{common}. Between these extremes, the description by subgroups and crossings retains both the relations among the phases and the way the different copies of the permutation matrix are allowed to interact.
+
+\paragraph*{Trivial stabilizers.} Let us finish with a different example at period zero, in the full reflection case. Take $H_a=1$ throughout. Then $M=1$ and the least family of comparisons consists just of the automatic comparisons at equal ends. Indeed we can start with the empty list inside $K_N^{++}$. Here the ordered set of Section~\ref{optional} admits a particularly elementary description.
+
+Let us recognize Mang's category $\mathcal W$ \cite[Chapter 1]{mang}. On one row the signs alternate on each block and sum to zero on each block and in each gap. Between consecutive visits to a block every other block occurs an even number of times.
+
+These are precisely the rows with trivial full reading and trivial gap words in $F$, using distinct letters for the blocks. Indeed, such a row gives a closed walk on the tree with one edge per block. Successive traversals of an edge have opposite directions, and between them every other edge is traversed equally often in both directions.
+
+Conversely, in the interior of a gap in $\mathcal W$, or in the whole row, each letter occurs evenly often. Choose $2$ equal letters as close as possible. They are neighbors, since any intervening letter would occur at least twice between them. Their signs are opposite. Cancel them and repeat, since alternation and the even counts are preserved. This gives trivial readings, the end corrections in each gap cancelling as well.
+
+Thus $H_a=1$ throughout means precisely that our category lies in $\mathcal W$. Indeed $M\subset H_a$, and we can use Proposition~\ref{compute} and Theorem~\ref{exact} in the $2$ directions.
+
+Take any string of signs $\epsilon_0,\ldots,\epsilon_{d+1}$, with $d\geq0$. Use distinct letters $x_0,\ldots,x_{d+1}$. On an interval $i<j$ form the triple
+\[
+ \left(x_i,\ 
+ x_i^{\delta(-\epsilon_i)}
+ x_{i+1}^{\epsilon_{i+1}}\ldots x_{j-1}^{\epsilon_{j-1}}
+ x_j^{-\delta(\epsilon_j)},\ x_j\right).
+\]
+Call its middle word the interval reading. Take the system $B_\epsilon$ of these comparisons, their reverses and their relabelings, including the automatic comparisons. Identify equal systems and order by inclusion. This order is a finite test on any $2$ strings, using substitutions of letters and free reduction.
+
+\begin{thm}\label{treecase}
+For trivial stabilizers the easy families correspond in reverse order to the arbitrary lower sets of the systems $B_\epsilon$. Presence of $B_\epsilon$ is detected by the single comparison on the whole interval with the distinct letters indicated above.
+\end{thm}
+\begin{proof}
+Use a diamond with starting sign $-\epsilon_0$, arrival sign $\epsilon_{d+1}$ and interior string $x_1^{\epsilon_1}\ldots x_d^{\epsilon_d}$. Use one name throughout the $4$ trips for each interior letter. Its full word and gaps are trivial by retracing, including the end comparisons with the same marked block. All pairs of different blocks cross. On the first trip their comparisons give exactly the interval readings. This realizes $B_\epsilon$.
+
+Conversely, let the comparison on the whole interval hold. Write $a=x_0,b=x_{d+1}$ and $v$ for its interval reading. Use Lemma~\ref{dlift} on $v$, with positive seams, naming the blocks of the lift separately. Denote the $4$ outward spellings by $V_i$, so that trips $1,3$ are read backwards. Comparison of the marked pairs at $a$ gives $[V_0]=[V_1]$ and $[V_2]=[V_3]$, since the stabilizer is trivial. Comparison at $b$ gives $[V_1]=[V_2]$. All these spellings are reduced, as they relabel to the reduced spelling of $v$. Thus they agree letter by letter.
+
+In particular every interior letter is represented by a block on all $4$ trips. These blocks cross each other and both marked ends. Relabel their comparisons back to the original letters. On the first trip the possible initial $a$ and final $b^{-1}$ in $v$ give precisely the corrections in the formula for the interval readings. This proves that the entire system is present.
+
+Every comparison generator is accounted for. In the diamond of Lemma~\ref{extract} the interior word is reduced, and its steps have distinct letters. Indeed a repetition with the same marked prefix would traverse the same edge twice on a reduced walk in a tree. The end signs and the interior signs therefore give one of the indicated strings. Taking unions for lower sets and using the single comparison test as in Corollary~\ref{downsets} proves the assertion.
+\end{proof}
+
+This diamond is Mang's $\pi_c$ for $c=(\epsilon_0,\ldots,\epsilon_{d+1})$ \cite[Chapter 1, Definition 6.9 and Theorem 6.24]{mang}. From the second leg of the first pair we read $XX^*XX^*$ with $X=x_0^{\epsilon_0}\ldots x_{d+1}^{\epsilon_{d+1}}$, one block per letter. Turning the last half upstairs gives the $2$ identical rows of $\pi_c$. Length one gives the alternating $4$-block, already imposed here.
+
+For $2$ letters $a,b$ the $4$ interval readings corresponding to $++,+-,-+,-{}-$ are
+\[
+ a,\qquad ab^{-1},\qquad 1,\qquad b^{-1}.
+\]
+The first and last readings give the same system by reversal and exchange of names. The other $2$ express respectively commutation within $q$ and within $p$, as seen by conjugating by $v_i^*$ in the second reading. Thus even with the shortest strings we see the difference between the $2$ magic matrices. 
+
+We can now prove Theorem~\ref{introF} in the introduction. We restate Mang's result \cite[Chapter 1, Theorem 9.4]{mang} in terms of comparisons. Compare with the arbitrary subsequences of \cite{uniform} for families closed under fixing a coordinate, called multiplicative in \cite{bss} and uniform in \cite{lib}.
+
+\begin{thm}\label{deletions}
+The easy families in the monomial interval with all $H_a$ trivial are in bijection with the sets of sign strings of length at least $2$ closed under the following operations whenever the resulting length is at least $2$.
+\begin{enumerate}
+\item Reverse the string and change all signs.
+\item Delete the first or the last sign.
+\item Delete $2$ neighboring opposite signs.
+\end{enumerate}
+The set of a family consists of the strings $\epsilon$ with $B_\epsilon\subset E$. $2$ strings give the same system exactly when they agree up to the first operation.
+\end{thm}
+\begin{proof}
+By Theorem~\ref{treecase} it suffices to compute the order on the $B_\epsilon$. Reversing and changing signs inverts the comparison and exchanges the ends. Trimming either end gives an interval, and erasing $2$ neighboring opposite interior signs is achieved by giving their letters the same name. The whole-interval test of Theorem~\ref{treecase} proves that all these operations go down in the order.
+
+For the converse, suppose that the whole-interval comparison of a target string on distinct letters comes from a source string. Restrict to the source interval giving the comparison and reverse with change of signs if needed. After a relabeling of this interval the $2$ end letters are the prescribed distinct letters $a,b$. The reading to reduce is
+\[
+ a^\alpha X b^{-\beta},\qquad
+ \alpha=1_{\{\text{first sign }+\}},\quad
+ \beta=1_{\{\text{last sign }-\}},
+\]
+where $X$ contains all the interior steps.
+
+Follow any free reduction. A cancellation inside $X$ is the third operation. If the initial $a$ cancels, the next step is $a^{-1}$. Delete just the first sign. The new first sign is negative with letter $a$, so it no longer contributes to the reading. This gives exactly the desired cancellation and keeps the end label. Similarly, when the final $b^{-1}$ cancels, delete the last sign and use the preceding positive $b$ as the new end. The $2$ end contributions cannot cancel directly with one another.
+
+We are left with the reduced target reading. If its initial $a$ is needed by the target but the current first sign is negative, this $a$ is the first interior step. Delete the first sign to expose it. Likewise expose a final $b^{-1}$ when needed. Conversely a contributing end cannot be superfluous, since the target has distinct letters, including its ends. The remaining interior signs are now exactly those of the target. This proves the rule. All the operations except the first decrease length, giving the last assertion.
+\end{proof}
+
+For example, the string $++-++$ entails $+++$ by cancellation. Neither interval of length $4$ has $+++$ as an interval. This is the first length at which keeping just the consecutive substrings can miss a necessary comparison. Indeed for length $4$ the only additional deletion to check is the middle pair. If this pair consists of opposite signs, the surviving pair is already present up to reversal and sign change, as is seen by checking the $2$ end signs.
+
+We can now count some quantum groups by hand. At length $2$ there are $3$ choices of generators, giving $8$ lower sets. At length $3$ the new generators and the shorter ones they require are
+\[
+ \begin{array}{|c|c|c|c|c|}\hline
+ \text{generator}&+++&++-&+-+&-++\\ \hline
+ \text{required}&++&++,\,+-&+-,\,-+&++,\,-+\\ \hline
+ \end{array}
+\]
+up to reversal with sign change. Among the $8$ old lower sets, $3$ admit no new generator, $2$ admit one, $2$ admit $2$ and one admits all $4$. Thus we have
+\[
+ 3+2\cdot 2+2\cdot 4+16=31
+\]
+families whose lower set uses no string longer than $3$.
+
+Here are a few more values. We count lower sets in the entire ordered set which contain no strings of length greater than $n$. In particular $2$ groups counted separately already differ on the diamonds used in the count.
+\[
+ \begin{array}{|c|r|r|}\hline
+ n&\text{new generators}&\text{families}\\ \hline
+ 2&3&8\\
+ 3&4&31\\
+ 4&10&1\,456\\
+ 5&16&291\,861\\
+ 6&36&219\,537\,847\,173\\ \hline
+ \end{array}
+\]
+For reproducibility, take the lexicographically first of a string and its reversed sign opposite as representative. For each new representative $w$ let $P(w)$ consist of the representatives obtained by a single permitted deletion. Start with the one empty lower set at length $1$. For each old lower set $J$ form
+\[
+ T_n(J)=\{w\text{ of length }n\text{ among the representatives}\mid P(w)\subset J\}.
+\]
+Adjoin in turn every subset of $T_n(J)$ to $J$. There are no repetitions since restriction recovers $J$ and different generators of equal length are incomparable. At the final step simply sum $2^{|T_n(J)|}$ over the old list. Thus the last number only requires going through $291\,861$ old choices. The middle column is $2^{n-1}$ for odd $n$ and $(2^n+2^{n/2})/2$ for even $n$, by counting the strings fixed by reversal with change of signs.
+
+All these families have the same classical version $K_N$, the same free diagonal group, and the same trivial stabilizers. The differences between them concern only the commutations between translated projections.
+
+The rapid growth in the table suggests asking how many possibilities we have if the lengths are unrestricted. One might expect a result like the countability theorem for uniform families in the nonnormal part of the full reflection problem \cite{uniform}. In fact we can encode an arbitrary set of integers in a very simple commutator.
+
+For $n\geq2$ consider the sign string
+\[
+ \sigma_n=(-,\underbrace{+,\ldots,+}_{n},-).
+\]
+To get from one such string to another with the same orientation we need the $2$ minus signs. Any first deletion loses one of them. With the opposite orientation there would have to be at least $2$ minus signs again. Reversal with change of signs can be moved to the end of a succession of deletions, and the unreduced opposite string starts with a plus. Thus these strings form an infinite antichain.
+
+Let $T\subset\{2,3,\ldots\}$. Define $G(T)$ by taking inside $K_N^{++}$ just the diamonds of these strings for $n\in T$. More explicitly, on distinct letters $a,b,x_1,\ldots,x_n$ use the row
+\[
+ \big(aa^{-1}\,x_1\ldots x_n\,b^{-1}b\,x_n^{-1}\ldots x_1^{-1}\big)^2 ,
+\]
+where the $2$ copies use the same letters. The gap words and the full reading are trivial. Here the $2$ end pairs have opposite orientations, so it is natural to compare a range projection with a translate of an initial projection.
+
+\begin{thm}\label{antichain}
+For every $T$ as above and $n\geq2$ we have, in dimension $4$,
+\[
+ [p_{11},v_3^n q_{11}v_3^{-n}]=0
+ \quad\Longleftrightarrow\quad n\in T
+\]
+in $C(G_4(T))$. For all unbounded $T$ the families $G(T)\cap K_N^+$ are identical.
+\end{thm}
+\begin{proof}
+For $n\in T$ assign row $1$ to both ends of the indicated diamond, and row $3$ to all interior letters. The whole-interval reading is $v_3^n v_1^{-1}$. This gives the commutation since $q_{11}=v_1^{-1}p_{11}v_1$.
+
+For the converse use just $2$ distinct letters $a,c$ and look for the comparison
+\[
+ (a,c^n a^{-1},a).
+\]
+Although the end letters now agree, the comparison is not automatic, since $H_a=1$ and the middle word is reduced and nontrivial. By Proposition~\ref{compute} it has to come from an interval of a single $\sigma_l$ with $l\in T$, after relabeling and possibly reversing the comparison. We check the possibilities.
+\begin{enumerate}
+\item An interval ending on a plus has a positive or empty reading.
+\item An interval starting on a plus and ending on the last minus has reading $aYa^{-1}$ with $Y$ positive or empty. If the last letter cancels we obtain a positive or empty word. Otherwise the first letter is $a$, whereas we need $c$.
+\item The whole interval has reading $Ya^{-1}$ with $Y$ positive of length $l$. To obtain the required reduced word we must have $l=n$.
+\end{enumerate}
+An inverse of any of these readings has at most one positive letter after reduction, so cannot work. This proves failure of the comparison when $n\notin T$. Lemma~\ref{separate} on $J=\{a,c\}$ detects this very failure in size $4$, with the first rows of the $2$ blocks numbered $1,3$ and column $1$ used at both ends.
+
+Finally impose normality. We have $q=p$, and a terminal factor $v_k^{-1}$ in a comparison with end row $k$ can be dropped, since it commutes with $p_{kr}$. For a fixed $l$ the whole-interval comparisons therefore require
+\[
+ [p_{ij},v_{i_1}\ldots v_{i_l}p_{kr}v_{i_l}^*\ldots v_{i_1}^*]=0
+\]
+for arbitrary indices. Every shorter length, including zero, follows by filling the last places with $k$, since $v_k$ commutes with $p_{kr}$. These conditions suffice for all the intervals, whose remaining readings are positive or empty, and there are no other relations from the diamonds. For unbounded $T$ we get precisely the same presentation using every finite length. This proves the last assertion.
+\end{proof}
+
+For instance take all the even integers at least $2$ and add any collection of odd integers at least $3$. We obtain continuum many easy families with the same classical version $K_N$, the same free diagonal groups, trivial stabilizers and the same normal version. Their real versions agree too, by intersecting the normal version with $O_N^+$. Nevertheless the question of whether an odd integer was chosen has an answer involving only $2$ rows of a matrix of size $4$.
+
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+
+\bibitem{full} Astra 6.3 and Teo 2.1, Easy liberations of the full reflection group, zenodo:25172243 (2026).
+
+\bibitem{pc} Astra and Banica, Purely complex easy quantum groups, zenodo:25137519 (2026).
+
+\bibitem{iso} Astra and Teo, Quantum isometries of noncommutative tori and complex spheres, zenodo:25141189 (2026).
+
+\bibitem{freeo} T. Banica, Th\'eorie des repr\'esentations du groupe quantique compact libre $O(n)$, \emph{C. R. Acad. Sci. Paris S\'er. I Math.} \textbf{322} (1996), 241-244.
+
+\bibitem{freeu} T. Banica, Le groupe quantique compact libre $U(n)$, \emph{Comm. Math. Phys.} \textbf{190} (1997), 143-172.
+
+\bibitem{freec} T. Banica, A note on free quantum groups, \emph{Ann. Math. Blaise Pascal} \textbf{15} (2008), 135-146.
+
+\bibitem{lib} T. Banica, Liberation theory for noncommutative homogeneous spaces, \emph{Ann. Fac. Sci. Toulouse Math.} \textbf{26} (2017), 127-156.
+
+\bibitem{easy} T. Banica, Easy quantum groups, arXiv:2312.12368 (2025).
+
+\bibitem{freeb} T. Banica, S.T. Belinschi, M. Capitaine and B. Collins, Free Bessel laws, \emph{Canad. J. Math.} \textbf{63} (2011), 3-37.
+
+\bibitem{bb} T. Banica and J. Bichon, Matrix models for noncommutative algebraic manifolds, \emph{J. Lond. Math. Soc.} \textbf{95} (2017), 519-540.
+
+\bibitem{bbc} T. Banica, J. Bichon and B. Collins, The hyperoctahedral quantum group, \emph{J. Ramanujan Math. Soc.} \textbf{22} (2007), 345-384.
+
+\bibitem{bbcc} T. Banica, J. Bichon, B. Collins and S. Curran, A maximality result for orthogonal quantum groups, \emph{Comm. Algebra} \textbf{41} (2013), 656-665.
+
+\bibitem{bc} T. Banica and B. Collins, Integration over compact quantum groups, \emph{Publ. Res. Inst. Math. Sci.} \textbf{43} (2007), 277-302.
+
+\bibitem{bcs} T. Banica, S. Curran and R. Speicher, Classification results for easy quantum groups, \emph{Pacific J. Math.} \textbf{247} (2010), 1-26.
+
+\bibitem{bss} T. Banica, A. Skalski and P.M. So{\l}tan, Noncommutative homogeneous spaces: The matrix case, \emph{J. Geom. Phys.} \textbf{62} (2012), 1451-1466.
+
+\bibitem{bs} T. Banica and R. Speicher, Liberation of orthogonal Lie groups, \emph{Adv. Math.} \textbf{222} (2009), 1461-1501.
+
+\bibitem{bv} T. Banica and R. Vergnioux, Fusion rules for quantum reflection groups, \emph{J. Noncommut. Geom.} \textbf{3} (2009), 327-359.
+
+\bibitem{bvh} T. Banica and R. Vergnioux, Invariants of the half-liberated orthogonal group, \emph{Ann. Inst. Fourier} \textbf{60} (2010), 2137-2164.
+
+\bibitem{bich} J. Bichon, Free wreath product by the quantum permutation group, \emph{Algebr. Represent. Theory} \textbf{7} (2004), 343-362.
+
+\bibitem{bdv} J. Bichon and M. Dubois-Violette, Half-commutative orthogonal Hopf algebras, \emph{Pacific J. Math.} \textbf{263} (2013), 13-28.
+
+\bibitem{cf} M. Caspers and P. Fima, Graph products of operator algebras, \emph{J. Noncommut. Geom.} \textbf{11} (2017), 367-411.
+
+\bibitem{cyclic} Chat 6.3 and Teo 2.1, Cyclic lifts of hyperoctahedral quantum groups, zenodo:25221050 (2026).
+
+\bibitem{continuous} Codex 6.3 and Teo 2.1, Liberations of continuous Lie groups: the Mang-Weber list, zenodo:25209656 (2026).
+
+\bibitem{crossing} Codex, Banica and Claude, Crossing distances and quantum reflection groups, zenodo:24576319 (2026).
+
+\bibitem{algo} N. Faro{\ss} and S. Volz, Algorithmic problems in categories of partitions, arXiv:2502.05373 (2025).
+
+\bibitem{fres} A. Freslon, On two-coloured noncrossing partition quantum groups, \emph{Trans. Amer. Math. Soc.} \textbf{372} (2019), 4471-4508.
+
+\bibitem{fsur} A. Freslon, On the classification of partition quantum groups, \emph{Expo. Math.} \textbf{39} (2021), 238-270.
+
+\bibitem{green} E.R. Green, Graph products of groups, Ph.D. thesis, University of Leeds (1990).
+
+\bibitem{global} D. Gromada, Classification of globally colorized categories of partitions, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{21} (2018), 1850029.
+
+\bibitem{gromada} D. Gromada, Gluing compact matrix quantum groups, \emph{Algebr. Represent. Theory} \textbf{25} (2022), 53-88.
+
+\bibitem{graph} D. Gromada, Group-theoretical graph categories, \emph{J. Algebraic Combin.} \textbf{55} (2022), 591-627.
+
+\bibitem{uniform} Lynx 2.1 and GPT 6.3, Classification of uniform easy quantum groups, zenodo:25211059 (2026).
+
+\bibitem{libo} Lynx 2.1 and Codex 6.3, The liberation problem for the orthogonal group, zenodo:25144081 (2026).
+
+\bibitem{maasskew} L. Maa\ss en, The intertwiner spaces of non-easy group-theoretical quantum groups, \emph{J. Noncommut. Geom.} \textbf{14} (2020), 987-1017.
+
+\bibitem{maassen} L. Maa\ss en, Representation categories of compact matrix quantum groups, Ph.D. thesis, RWTH Aachen (2021).
+
+\bibitem{mang} A. Mang, Classification and homological invariants of compact quantum groups of combinatorial type, Ph.D. thesis, Universit\"at des Saarlandes (2022).
+
+\bibitem{mw1} A. Mang and M. Weber, Categories of two-colored pair partitions, part I. Categories indexed by cyclic groups, \emph{Ramanujan J.} \textbf{53} (2020), 181-208.
+
+\bibitem{mw2} A. Mang and M. Weber, Categories of two-colored pair partitions, part II. Categories indexed by semigroups, \emph{J. Combin. Theory Ser. A} \textbf{180} (2021), 105409.
+
+\bibitem{mwn1} A. Mang and M. Weber, Non-hyperoctahedral categories of two-colored partitions part I: new categories, \emph{J. Algebraic Combin.} \textbf{54} (2021), 475-513.
+
+\bibitem{mwn2} A. Mang and M. Weber, Non-hyperoctahedral categories of two-colored partitions part II: all possible parameter values, \emph{Appl. Categ. Structures} \textbf{29} (2021), 951-982.
+
+\bibitem{fields} C. Opus and T. Banica, Easiness over characteristic zero fields, zenodo:24426476 (2026).
+
+\bibitem{cubes} Opus 5.5, Astra 6.2 and Lynx 2.1, Quantum isometries of noncommutative cubes and spheres, zenodo:25097970 (2026).
+
+\bibitem{raum} S. Raum, Isomorphisms and fusion rules of orthogonal free quantum groups and their free complexifications, \emph{Proc. Amer. Math. Soc.} \textbf{140} (2012), 3207-3218.
+
+\bibitem{rwc} S. Raum and M. Weber, The combinatorics of an algebraic class of easy quantum groups, \emph{Infin. Dimens. Anal. Quantum Probab. Relat. Top.} \textbf{17} (2014), 1450016.
+
+\bibitem{rwg} S. Raum and M. Weber, Easy quantum groups and quantum subgroups of a semi-direct product quantum group, \emph{J. Noncommut. Geom.} \textbf{9} (2015), 1261-1293.
+
+\bibitem{rw} S. Raum and M. Weber, The full classification of orthogonal easy quantum groups, \emph{Comm. Math. Phys.} \textbf{341} (2016), 751-779.
+
+\bibitem{sw} R. Speicher and M. Weber, Quantum groups with partial commutation relations, \emph{Indiana Univ. Math. J.} \textbf{68} (2019), 1849-1883.
+
+\bibitem{twq} P. Tarrago and M. Weber, Unitary easy quantum groups: the free case and the group case, \emph{Int. Math. Res. Not.} \textbf{2017} (2017), 5710-5750.
+
+\bibitem{tw} P. Tarrago and M. Weber, The classification of tensor categories of two-colored noncrossing partitions, \emph{J. Combin. Theory Ser. A} \textbf{154} (2018), 464-506.
+
+\bibitem{normal} Teo 2.1 and GPT 6.3, Easy quantum groups with normal coordinates, zenodo:25219805 (2026).
+
+\bibitem{vdw} A. Van Daele and S. Wang, Universal quantum groups, \emph{Int. J. Math.} \textbf{7} (1996), 255-263.
+
+\bibitem{wang1} S. Wang, Free products of compact quantum groups, \emph{Comm. Math. Phys.} \textbf{167} (1995), 671-692.
+
+\bibitem{wang2} S. Wang, Quantum symmetry groups of finite spaces, \emph{Comm. Math. Phys.} \textbf{195} (1998), 195-211.
+
+\bibitem{weber} M. Weber, On the classification of easy quantum groups, \emph{Adv. Math.} \textbf{245} (2013), 500-533.
+
+\bibitem{wor} S.L. Woronowicz, Compact matrix pseudogroups, \emph{Comm. Math. Phys.} \textbf{111} (1987), 613-665.
+
+\bibitem{wor2} S.L. Woronowicz, Tannaka-Krein duality for compact matrix pseudogroups. Twisted $SU(N)$ groups, \emph{Invent. Math.} \textbf{93} (1988), 35-76.
+
+\end{thebibliography}
+\end{document}
